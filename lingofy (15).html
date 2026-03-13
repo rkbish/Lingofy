@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingofy — English Grammar, Made Fun!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7B2FBE;
+    --purple-dark: #6C3483;
+    --purple-light: #9B59B6;
+    --green: #27AE60;
+    --green-light: #2ECC71;
+    --blue: #2980B9;
+    --blue-light: #3498DB;
+    --orange: #E67E22;
+    --orange-light: #F39C12;
+    --pink: #FF6B9D;
+    --yellow: #FFD166;
+    --red: #E74C3C;
+    --white: #FFFFFF;
+    --bg-grad: linear-gradient(135deg, #9B59B6 0%, #6C3483 50%, #8E44AD 100%);
+    --card-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg-grad);
+    min-height: 100vh;
+    color: #2c2c2c;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,107,157,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -60px; left: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(255,209,102,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(107,52,131,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px;
+    height: 64px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+  .navbar-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem; color: #fff;
+    cursor: pointer;
+  }
+  .navbar-logo span { font-size: 1.8rem; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+
+  .navbar-center {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .nav-slide-badge {
+    background: var(--pink);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 4px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+  }
+  .nav-arrow {
+    background: rgba(255,255,255,0.15);
+    border: none; cursor: pointer;
+    color: #fff; font-size: 1.2rem;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-arrow:hover { background: rgba(255,255,255,0.28); transform: scale(1.1); }
+
+  .navbar-right {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .xp-pill {
+    background: linear-gradient(135deg, #FFD166, #F39C12);
+    color: #7B3800;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 0.82rem;
+    padding: 5px 14px; border-radius: 50px;
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 2px 8px rgba(255,150,0,0.3);
+  }
+  .streak-pill {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 0.82rem;
+    padding: 5px 14px; border-radius: 50px;
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 2px 8px rgba(255,80,0,0.25);
+  }
+  .avatar-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border: 2px solid rgba(255,255,255,0.5);
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.15s;
+  }
+  .avatar-btn:hover { transform: scale(1.08); }
+
+  /* RAINBOW PROGRESS BAR */
+  .rainbow-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #FF6B9D, #FFD166, #2ECC71, #3498DB, #9B59B6);
+    position: relative; overflow: hidden;
+  }
+  .rainbow-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF6B9D, #FFD166, #2ECC71, #3498DB, #9B59B6);
+    transition: width 0.5s ease;
+  }
+
+  /* MAIN CONTAINER */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    position: relative; z-index: 1;
+  }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  /* CARD */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .card-body { padding: 36px; }
+
+  /* BASE FONT SIZE BOOST FOR KIDS */
+  body { font-size: 16px; }
+
+  /* HOME SCREEN */
+  .home-hero {
+    text-align: center;
+    padding: 36px 20px 28px;
+  }
+  .home-hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.6rem; color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    margin-bottom: 8px;
+  }
+  .home-hero h1 span { color: var(--yellow); }
+  .home-hero p {
+    color: rgba(255,255,255,0.88);
+    font-size: 1.05rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+  }
+
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .grade-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 14px 18px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .grade-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 5px;
+  }
+  .grade-card.green::before { background: linear-gradient(90deg, #27AE60, #2ECC71); }
+  .grade-card.blue::before { background: linear-gradient(90deg, #2980B9, #3498DB); }
+  .grade-card.purple::before { background: linear-gradient(90deg, #7B2FBE, #9B59B6); }
+  .grade-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(0,0,0,0.18); }
+  .grade-card .grade-emoji { font-size: 2rem; margin-bottom: 8px; }
+  .grade-card .grade-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem; color: var(--purple-dark);
+  }
+  .grade-card .grade-label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    margin-top: 4px;
+    padding: 2px 10px; border-radius: 50px;
+    display: inline-block;
+  }
+  .grade-card.green .grade-label { background: #e8f8f0; color: #27AE60; }
+  .grade-card.blue .grade-label { background: #e8f4fd; color: #2980B9; }
+  .grade-card.purple .grade-label { background: #f3e8ff; color: #7B2FBE; }
+
+  /* SECTION HEADERS */
+  .section-hdr {
+    border-radius: 14px 14px 0 0;
+    padding: 16px 24px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-hdr.green { background: linear-gradient(135deg, #27AE60, #2ECC71); }
+  .section-hdr.blue { background: linear-gradient(135deg, #2980B9, #3498DB); }
+  .section-hdr.orange { background: linear-gradient(135deg, #E67E22, #F39C12); }
+  .section-hdr.purple { background: linear-gradient(135deg, #7B2FBE, #9B59B6); }
+  .section-hdr.pink { background: linear-gradient(135deg, #FF6B9D, #FF8E53); }
+
+  /* TOPIC LIST */
+  .topic-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    margin-bottom: 14px;
+    border: 2px solid transparent;
+  }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.13); border-color: var(--purple-light); }
+  .topic-card .t-emoji { font-size: 1.8rem; }
+  .topic-card .t-info { flex: 1; }
+  .topic-card .t-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    color: #2c2c2c;
+  }
+  .topic-card .t-sub {
+    font-size: 0.8rem; color: #888;
+    font-weight: 600; margin-top: 2px;
+  }
+  .topic-card .t-stars { font-size: 1rem; letter-spacing: 1px; }
+  .topic-card .t-xp {
+    background: linear-gradient(135deg, #FFD166, #F39C12);
+    color: #7B3800;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.75rem;
+    padding: 4px 12px; border-radius: 50px;
+  }
+
+  /* PHASE TABS */
+  .phase-tabs {
+    display: flex; gap: 0;
+    background: #f3f0fa;
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .phase-tab {
+    flex: 1; min-width: 90px;
+    padding: 10px 8px 8px;
+    border-radius: 10px;
+    border: none; background: none;
+    cursor: pointer;
+    text-align: center;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.78rem;
+    color: #888;
+    transition: background 0.18s, color 0.18s;
+    position: relative;
+  }
+  .phase-tab .tab-icon { font-size: 1.2rem; display: block; margin-bottom: 3px; }
+  .phase-tab.active { background: var(--purple); color: #fff; box-shadow: 0 3px 10px rgba(123,47,190,0.3); }
+  .phase-tab .done-ring {
+    position: absolute; top: 4px; right: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green-light);
+    border: 2px solid #fff;
+  }
+
+  /* LEARN SLIDES */
+  .slide-wrapper { position: relative; min-height: 360px; }
+  .slide { display: none; }
+  .slide.active { display: block; animation: slideIn 0.35s cubic-bezier(.23,1,.32,1); }
+  @keyframes slideIn { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+
+  .def-box {
+    background: #E8F8F0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 4px solid var(--green);
+  }
+  .def-box p { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 1rem; color: #1a5c3a; }
+
+  .kw-pill {
+    display: inline-block;
+    background: var(--yellow);
+    color: #7B3800;
+    border-radius: 8px;
+    padding: 2px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    margin: 2px;
+  }
+
+  .example-card {
+    background: #f0fdf6;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    display: flex; align-items: center; gap: 12px;
+    border: 1.5px solid #b7e9ca;
+  }
+  .example-card .ex-emoji { font-size: 1.4rem; }
+  .example-card .ex-text { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.95rem; color: #2c2c2c; }
+
+  .tip-box {
+    background: #FFF3CD;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .tip-box span { font-size: 1.1rem; }
+  .tip-box p { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.9rem; color: #7B5800; }
+
+  .wrong-right {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0;
+  }
+  .wr-card {
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+  .wr-card.wrong { background: #ffeaea; border: 2px solid #E74C3C; }
+  .wr-card.right { background: #e8f8f0; border: 2px solid #27AE60; }
+  .wr-card .wr-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .wr-card .wr-text { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .wr-card.wrong .wr-text { color: #C0392B; }
+  .wr-card.right .wr-text { color: #1e6e3e; }
+  .wr-card .wr-label { font-size: 0.72rem; font-weight: 600; opacity: 0.7; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .logic-box {
+    background: #f3e8ff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    border-left: 4px solid var(--purple);
+  }
+  .logic-box p { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.9rem; color: #4a1a6e; }
+
+  /* DOT PROGRESS */
+  .dot-progress {
+    display: flex; justify-content: center; gap: 8px; margin-top: 24px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #ddd; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .dot.active { background: var(--purple); transform: scale(1.3); }
+  .dot.done { background: var(--green); }
+
+  /* PRACTICE */
+  .practice-q {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 1.35rem;
+    color: #2c2c2c; margin-bottom: 22px;
+    line-height: 1.6;
+  }
+  .blank { border-bottom: 2.5px solid var(--purple); display: inline-block; min-width: 70px; color: var(--purple); }
+
+  .option-btns { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    border: 2px solid #ddd;
+    background: #fff;
+    border-radius: 50px;
+    padding: 16px 24px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--purple); background: #f3e8ff; }
+  .opt-btn.correct { border-color: var(--green); background: #e8f8f0; color: #1e6e3e; }
+  .opt-btn.wrong { border-color: var(--red); background: #ffeaea; color: #c0392b; animation: shake 0.4s ease; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 60%{transform:translateX(8px)} }
+  .opt-btn:disabled { cursor: not-allowed; }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.08rem;
+    display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn 0.3s ease; }
+  .feedback-box.correct { background: #e8f8f0; color: #1e6e3e; border: 2px solid #27AE60; }
+  .feedback-box.wrong { background: #ffeaea; color: #c0392b; border: 2px solid #E74C3C; }
+
+  /* XP FLOAT */
+  .xp-float {
+    position: fixed;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--yellow);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(0);
+  }
+  .xp-float.anim {
+    animation: xpFloat 1.2s ease forwards;
+  }
+  @keyframes xpFloat {
+    0%{opacity:1;transform:translateY(0)}
+    80%{opacity:1;transform:translateY(-60px)}
+    100%{opacity:0;transform:translateY(-80px)}
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: #2c2c2c; margin-bottom: 22px;
+    line-height: 1.6;
+  }
+  .quiz-diff {
+    display: inline-block;
+    border-radius: 50px;
+    padding: 3px 12px;
+    font-size: 0.72rem; font-weight: 800; font-family: 'Nunito', sans-serif;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .quiz-diff.easy { background: #e8f8f0; color: #27AE60; }
+  .quiz-diff.medium { background: #FFF3CD; color: #E67E22; }
+  .quiz-diff.hard { background: #ffeaea; color: #E74C3C; }
+
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quiz-opt {
+    border: 2px solid #ddd;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.08rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--purple); background: #f3e8ff; }
+  .quiz-opt.correct { border-color: var(--green); background: #e8f8f0; color: #1e6e3e; }
+  .quiz-opt.wrong { border-color: var(--red); background: #ffeaea; color: #c0392b; animation: shake 0.4s; }
+  .quiz-opt:disabled { cursor: not-allowed; }
+
+  .q-counter {
+    background: var(--purple);
+    color: #fff;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem;
+    padding: 4px 14px; border-radius: 50px;
+    display: inline-block; margin-bottom: 14px;
+  }
+
+  /* SCORE SCREEN */
+  .score-hero { text-align: center; padding: 30px 20px 10px; }
+  .score-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .score-stars { font-size: 2.2rem; letter-spacing: 6px; margin: 8px 0; }
+  .score-msg {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem; color: #444;
+  }
+  .score-xp {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: linear-gradient(135deg, #FFD166, #F39C12);
+    color: #7B3800;
+    padding: 8px 22px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1rem;
+    margin: 12px auto; box-shadow: 0 4px 14px rgba(255,150,0,0.3);
+  }
+
+  .breakdown-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0;
+  }
+  .breakdown-box {
+    border-radius: 14px; padding: 14px; text-align: center;
+  }
+  .breakdown-box.easy { background: #e8f8f0; }
+  .breakdown-box.medium { background: #FFF3CD; }
+  .breakdown-box.hard { background: #ffeaea; }
+  .breakdown-box .bd-num { font-family: 'Fredoka One', cursive; font-size: 1.6rem; }
+  .breakdown-box .bd-lbl { font-size: 0.78rem; font-weight: 700; font-family: 'Nunito', sans-serif; opacity: 0.75; }
+
+  /* ASSIGNMENT */
+  .assign-level {
+    background: #fff;
+    border-radius: 16px;
+    border: 2px solid #eee;
+    padding: 20px;
+    margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: border-color 0.2s;
+  }
+  .assign-level:hover { border-color: var(--purple-light); }
+  .al-info .al-title {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; color: #2c2c2c;
+  }
+  .al-info .al-desc { font-size: 0.82rem; color: #888; font-weight: 600; margin-top: 3px; }
+  .dl-btn {
+    background: var(--purple);
+    color: #fff;
+    border: none; cursor: pointer;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.85rem;
+    transition: background 0.18s, transform 0.15s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .dl-btn:hover { background: var(--purple-dark); transform: scale(1.05); }
+
+  /* WORKSHEET PREVIEW */
+  .ws-preview {
+    background: #fff;
+    border: 2px dashed #ccc;
+    border-radius: 14px;
+    padding: 28px;
+    font-family: 'Nunito Sans', sans-serif;
+    margin-top: 16px;
+  }
+  .ws-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 2px solid #333;
+    padding-bottom: 12px; margin-bottom: 18px;
+  }
+  .ws-header .ws-brand { font-family: 'Fredoka One', cursive; color: var(--purple); font-size: 1.2rem; }
+  .ws-header .ws-meta { font-size: 0.82rem; color: #555; text-align: right; }
+  .ws-q { margin-bottom: 14px; }
+  .ws-q .wq-num { font-weight: 800; color: var(--purple); }
+  .ws-q .wq-line { border-bottom: 1.5px solid #555; display: inline-block; width: 160px; margin-left: 6px; }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    background: var(--purple);
+    color: #fff;
+    border: none; cursor: pointer;
+    border-radius: 50px;
+    padding: 14px 34px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    transition: background 0.18s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(123,47,190,0.3);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .cta-btn:hover { background: var(--purple-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(123,47,190,0.4); }
+  .cta-btn.green-btn { background: var(--green); box-shadow: 0 4px 16px rgba(39,174,96,0.3); }
+  .cta-btn.green-btn:hover { background: #1e8449; }
+  .cta-btn.orange-btn { background: var(--orange); box-shadow: 0 4px 16px rgba(230,126,34,0.3); }
+  .cta-btn.sm { padding: 10px 22px; font-size: 0.88rem; }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 20px;
+  }
+  .breadcrumb span { color: #fff; }
+  .breadcrumb .sep { opacity: 0.5; }
+
+  /* BACK BUTTON */
+  .back-btn {
+    background: rgba(255,255,255,0.18);
+    border: none; cursor: pointer;
+    color: #fff; font-size: 0.88rem;
+    padding: 8px 18px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif; font-weight: 700;
+    transition: background 0.18s;
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-bottom: 18px;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed; pointer-events: none; z-index: 9999;
+    width: 10px; height: 10px; border-radius: 2px;
+    animation: confettiFall 2s ease forwards;
+  }
+  @keyframes confettiFall {
+    0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+    100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+  }
+
+  /* DAILY USE */
+  .story-panel {
+    background: linear-gradient(135deg, #f0fdf6, #e8f8f0);
+    border-radius: 16px; padding: 24px 26px; margin-bottom: 14px;
+    border: 2px solid #b7e9ca;
+  }
+  .story-panel .story-emoji { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .story-panel p { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.3rem; line-height: 1.9; color: #2c2c2c; }
+  .story-panel p .hl { background: var(--yellow); border-radius: 4px; padding: 2px 10px; font-weight: 900; font-size: 1.3rem; }
+
+  .speech-bubble {
+    background: #f3e8ff;
+    border-radius: 16px 16px 16px 4px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    position: relative;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.2rem;
+  }
+  .speech-bubble.right {
+    background: #e8f4fd;
+    border-radius: 16px 16px 4px 16px;
+  }
+  .speech-bubble .spk { font-weight: 800; color: var(--purple); font-size: 0.95rem; margin-bottom: 4px; }
+  .speech-bubble.right .spk { color: var(--blue); }
+
+  .guru-bubble {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: #f3e8ff; border-radius: 20px; padding: 24px;
+    margin: 16px 0;
+    border: 2px solid #d4a8f7;
+  }
+  .guru-avatar {
+    font-size: 3rem;
+    flex-shrink: 0;
+    animation: float 3s ease-in-out infinite;
+  }
+  .guru-text { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.2rem; color: #4a1a6e; line-height: 1.7; }
+  .guru-text strong { color: var(--purple); }
+  .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0; }
+  .badge-card {
+    background: #f9f9f9; border-radius: 16px;
+    padding: 20px 12px; text-align: center;
+    border: 2px solid #eee;
+    transition: transform 0.18s;
+  }
+  .badge-card:hover { transform: scale(1.05); }
+  .badge-card.earned { background: #f3e8ff; border-color: var(--purple-light); }
+  .badge-card .b-icon { font-size: 2rem; margin-bottom: 8px; }
+  .badge-card .b-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem; color: #2c2c2c; }
+  .badge-card .b-desc { font-size: 0.72rem; color: #888; margin-top: 3px; }
+  .badge-card.locked { opacity: 0.45; filter: grayscale(1); }
+
+  /* XP BAR */
+  .xp-bar-wrap { margin: 10px 0 20px; }
+  .xp-bar-labels { display: flex; justify-content: space-between; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; color: #666; margin-bottom: 6px; }
+  .xp-bar { height: 14px; background: #eee; border-radius: 50px; overflow: hidden; }
+  .xp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--pink)); border-radius: 50px; transition: width 1s ease; }
+
+  /* LEVEL BADGE */
+  .level-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #fff;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-family: 'Fredoka One', cursive; font-size: 0.95rem;
+    box-shadow: 0 4px 14px rgba(123,47,190,0.3);
+  }
+
+  /* SUMMARY SLIDE */
+  .summary-list { list-style: none; }
+  .summary-list li {
+    padding: 10px 0;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.97rem;
+    color: #2c2c2c;
+    border-bottom: 1px solid #eee;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* INDIANISM TABLE */
+  .indianism-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .indianism-table th {
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .indianism-table th:nth-child(1) { background: #c0392b; border-radius: 8px 0 0 0; }
+  .indianism-table th:nth-child(2) { background: #27AE60; }
+  .indianism-table th:nth-child(3) { background: var(--purple); border-radius: 0 8px 0 0; }
+  .indianism-table td {
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.88rem;
+    border-bottom: 1px solid #eee;
+  }
+  .indianism-table td:nth-child(1) { color: #c0392b; font-weight: 700; }
+  .indianism-table td:nth-child(2) { color: #1e6e3e; font-weight: 700; }
+  .indianism-table td:nth-child(3) { color: #4a1a6e; }
+
+  /* GRADE BANNER */
+  .grade-banner {
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 20px 28px;
+    color: #fff;
+  }
+  .grade-banner h2 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; }
+  .grade-banner p { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.9rem; opacity: 0.85; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .grade-grid { grid-template-columns: repeat(2, 1fr); }
+    .quiz-opts { grid-template-columns: 1fr; }
+    .wrong-right { grid-template-columns: 1fr; }
+    .breakdown-grid { grid-template-columns: 1fr; }
+    .badge-grid { grid-template-columns: repeat(2, 1fr); }
+    .navbar-center { display: none; }
+    .home-hero h1 { font-size: 2rem; }
+    .main { padding: 20px 12px 40px; }
+  }
+
+  /* PRINT — only show worksheet */
+  @media print {
+    body > *:not(#printArea) { display: none !important; }
+    #printArea { display: block !important; position: static; }
+    .ws-preview { border: none; box-shadow: none; }
+    button { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-logo" onclick="goHome()" style="display:flex;align-items:center;gap:9px;cursor:pointer;">
+    <svg width="30" height="30" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+      <rect width="96" height="96" rx="26" fill="white" opacity="0.95"/>
+      <rect x="28" y="18" width="15" height="55" rx="5" fill="#7B2FBE"/>
+      <rect x="28" y="58" width="46" height="15" rx="5" fill="#7B2FBE"/>
+      <circle cx="78" cy="22" r="7" fill="#C084FC"/>
+    </svg>
+    Lingofy
+  </div>
+  <div class="navbar-center" id="navCenter" style="display:none;"></div>
+  <div class="navbar-right">
+    <div class="xp-pill">⚡ <span id="xpDisplay">120</span> XP</div>
+    <div class="streak-pill">🔥 <span id="streakDisplay">3</span></div>
+    <div class="avatar-btn" onclick="showScreen('achievements')">🧑</div>
+  </div>
+</nav>
+<div class="rainbow-bar"><div class="rainbow-bar-fill" id="rainbowFill" style="width:35%"></div></div>
+
+<!-- XP FLOAT -->
+<div class="xp-float" id="xpFloat">+10 XP ⚡</div>
+
+<div class="main">
+
+  <!-- ============ SCREEN: HOME ============ -->
+  <div class="screen active" id="screen-home">
+    <div class="home-hero">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;">
+        <svg width="52" height="52" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+          <rect width="96" height="96" rx="26" fill="white" opacity="0.95"/>
+          <rect x="28" y="18" width="15" height="55" rx="5" fill="#7B2FBE"/>
+          <rect x="28" y="58" width="46" height="15" rx="5" fill="#7B2FBE"/>
+          <circle cx="78" cy="22" r="8" fill="#C084FC"/>
+        </svg>
+        <h1 style="margin-bottom:0;">English Grammar, <span>Made Fun!</span></h1>
+      </div>
+      <p>Learn • Practice • Quiz • Excel — the Lingofy way</p>
+    </div>
+    <div class="grade-grid">
+      <div class="grade-card green" onclick="selectGrade(1)">
+        <div class="grade-emoji">🌱</div>
+        <div class="grade-num">Grade 1</div>
+        <div class="grade-label">Foundational</div>
+      </div>
+      <div class="grade-card green" onclick="selectGrade(2)">
+        <div class="grade-emoji">🌿</div>
+        <div class="grade-num">Grade 2</div>
+        <div class="grade-label">Foundational</div>
+      </div>
+      <div class="grade-card blue" onclick="selectGrade(3)">
+        <div class="grade-emoji">🔵</div>
+        <div class="grade-num">Grade 3</div>
+        <div class="grade-label">Preparatory</div>
+      </div>
+      <div class="grade-card blue" onclick="selectGrade(4)">
+        <div class="grade-emoji">🎯</div>
+        <div class="grade-num">Grade 4</div>
+        <div class="grade-label">Preparatory</div>
+      </div>
+      <div class="grade-card blue" onclick="selectGrade(5)">
+        <div class="grade-emoji">🧩</div>
+        <div class="grade-num">Grade 5</div>
+        <div class="grade-label">Preparatory</div>
+      </div>
+      <div class="grade-card purple" onclick="selectGrade(6)">
+        <div class="grade-emoji">⚙️</div>
+        <div class="grade-num">Grade 6</div>
+        <div class="grade-label">Middle</div>
+      </div>
+      <div class="grade-card purple" onclick="selectGrade(7)">
+        <div class="grade-emoji">⚖️</div>
+        <div class="grade-num">Grade 7</div>
+        <div class="grade-label">Middle</div>
+      </div>
+      <div class="grade-card purple" onclick="selectGrade(8)">
+        <div class="grade-emoji">🧠</div>
+        <div class="grade-num">Grade 8</div>
+        <div class="grade-label">Advanced</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:28px;">
+      <button class="cta-btn" onclick="showScreen('achievements')">🏆 My Achievements</button>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN: TOPICS ============ -->
+  <div class="screen" id="screen-topics">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="card">
+      <div class="grade-banner" id="gradeBanner" style="background:linear-gradient(135deg,#27AE60,#2ECC71)">
+        <h2 id="gradeTitle">Grade 3 🌟</h2>
+        <p id="gradeSubtitle">Preparatory Level — 5 Topics</p>
+      </div>
+      <div class="card-body">
+        <div id="topicList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN: TOPIC HUB ============ -->
+  <div class="screen" id="screen-hub">
+    <button class="back-btn" onclick="showScreen('topics')">← Topics</button>
+    <div class="card">
+      <div id="hubHeader" class="section-hdr purple">
+        <span id="hubEmoji">⏰</span> <span id="hubTitle">Tense Progression</span>
+      </div>
+      <div class="card-body">
+        <div class="phase-tabs">
+          <button class="phase-tab active" onclick="setPhase('learn',this)">
+            <span class="tab-icon">📚</span>Learn
+            <div class="done-ring" id="ring-learn" style="display:none"></div>
+          </button>
+          <button class="phase-tab" onclick="setPhase('practice',this)">
+            <span class="tab-icon">✏️</span>Practice
+            <div class="done-ring" id="ring-practice" style="display:none"></div>
+          </button>
+          <button class="phase-tab" onclick="setPhase('listen',this)">
+            <span class="tab-icon">🎧</span>Listen
+            <div class="done-ring" id="ring-listen" style="display:none"></div>
+          </button>
+          <button class="phase-tab" onclick="setPhase('dailyuse',this)">
+            <span class="tab-icon">🌍</span>Daily Use
+            <div class="done-ring" id="ring-dailyuse" style="display:none"></div>
+          </button>
+          <button class="phase-tab" onclick="setPhase('quiz',this)">
+            <span class="tab-icon">🏆</span>Quiz
+            <div class="done-ring" id="ring-quiz" style="display:none"></div>
+          </button>
+          <button class="phase-tab" onclick="setPhase('assignment',this)">
+            <span class="tab-icon">📄</span>Assignment
+          </button>
+        </div>
+        <div id="phaseContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN: ACHIEVEMENTS ============ -->
+  <div class="screen" id="screen-achievements">
+    <button class="back-btn" onclick="goHome()">← Home</button>
+    <div class="card">
+      <div class="section-hdr purple">🏆 My Achievements</div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+          <div style="font-size:3rem;">🧑</div>
+          <div>
+            <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#2c2c2c;">Priya</div>
+            <div class="level-badge">🌱 Grammar Seedling</div>
+          </div>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar-labels">
+            <span>⚡ 120 XP</span><span>300 XP → Word Explorer 🔍</span>
+          </div>
+          <div class="xp-bar"><div class="xp-bar-fill" style="width:40%"></div></div>
+        </div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:#2c2c2c;margin:18px 0 12px;">🏅 Badges</div>
+        <div class="badge-grid">
+          <div class="badge-card earned">
+            <div class="b-icon">
+              <svg width="36" height="36" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+                <rect width="96" height="96" rx="26" fill="#7B2FBE"/>
+                <rect x="28" y="18" width="15" height="55" rx="5" fill="white"/>
+                <rect x="28" y="58" width="46" height="15" rx="5" fill="white"/>
+                <circle cx="78" cy="22" r="7" fill="#C084FC"/>
+              </svg>
+            </div>
+            <div class="b-name">Lingo Star</div>
+            <div class="b-desc">Completed all Learn slides</div>
+          </div>
+          <div class="badge-card earned">
+            <div class="b-icon">💯</div>
+            <div class="b-name">Perfect Score</div>
+            <div class="b-desc">100% on a quiz</div>
+          </div>
+          <div class="badge-card locked">
+            <div class="b-icon">🔥</div>
+            <div class="b-name">Streak Master</div>
+            <div class="b-desc">7-day streak</div>
+          </div>
+          <div class="badge-card locked">
+            <div class="b-icon">⚡</div>
+            <div class="b-name">Speed Demon</div>
+            <div class="b-desc">Quiz under 2 min</div>
+          </div>
+          <div class="badge-card locked">
+            <div class="b-icon">🌍</div>
+            <div class="b-name">Daily User</div>
+            <div class="b-desc">Daily Use 5 times</div>
+          </div>
+          <div class="badge-card locked">
+            <div class="b-icon">🧙</div>
+            <div class="b-name">Indianism Buster</div>
+            <div class="b-desc">Corrected 10 Indianisms</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:24px;">
+          <button class="cta-btn" onclick="goHome()">🚀 Keep Learning!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<script>
+// ============ DATA ============
+const CURRICULUM = {
+  1: {
+    label:'Foundational', color:'green',
+    banner:'linear-gradient(135deg,#27AE60,#2ECC71)',
+    topics:[
+      {id:'nouns',emoji:'🏷️',name:'Naming Words (Nouns)',sub:'People, places, animals, things',stars:3},
+      {id:'plural',emoji:'1️⃣',name:'Singular & Plural',sub:'One vs many',stars:2},
+      {id:'verbs',emoji:'⚡',name:'Action Words (Verbs)',sub:'Doing vs being',stars:0},
+      {id:'prepositions',emoji:'📍',name:'Prepositions',sub:'In, on, under',stars:0},
+      {id:'articles',emoji:'🅰️',name:'Articles (a, an)',sub:'Vowel vs consonant rule',stars:0},
+    ]
+  },
+  2: {
+    label:'Foundational', color:'green',
+    banner:'linear-gradient(135deg,#27AE60,#2ECC71)',
+    topics:[
+      {id:'sentences',emoji:'❓',name:'Types of Sentences',sub:'Statement, question, exclamation',stars:0},
+      {id:'pronouns',emoji:'🙋',name:'Pronouns',sub:'He, she, it, they',stars:0},
+      {id:'adjectives',emoji:'🌈',name:'Adjectives',sub:'Describing words',stars:0},
+      {id:'isam',emoji:'⏱️',name:'Is/Am/Are/Was/Were',sub:'Basic time-frames',stars:0},
+      {id:'conjunctions',emoji:'🔗',name:'Conjunctions',sub:'And, but, or',stars:0},
+    ]
+  },
+  3: {
+    label:'Preparatory', color:'blue',
+    banner:'linear-gradient(135deg,#2980B9,#3498DB)',
+    topics:[
+      {id:'abstractnouns',emoji:'💭',name:'Abstract Nouns',sub:'Ideas, feelings, qualities',stars:2},
+      {id:'sva',emoji:'⚖️',name:'Subject-Verb Agreement',sub:'Intro to SVA rules',stars:0},
+      {id:'sentence_purpose',emoji:'🎯',name:'Sentence Purpose',sub:'Declarative, interrogative...',stars:0},
+      {id:'adverbs',emoji:'🌀',name:'Adverbs',sub:'How, when, where',stars:0},
+      {id:'punctuation',emoji:'✒️',name:'Punctuation',sub:'Full stops, commas, capitals',stars:0},
+    ]
+  },
+  4: {
+    label:'Preparatory', color:'blue',
+    banner:'linear-gradient(135deg,#2980B9,#3498DB)',
+    topics:[
+      {id:'parts_of_speech',emoji:'🎭',name:'8 Parts of Speech',sub:'Complete overview',stars:3},
+      {id:'tenses',emoji:'⏰',name:'Tense Progression',sub:'Past, Present, Future',stars:1},
+      {id:'degrees',emoji:'📊',name:'Degrees of Comparison',sub:'Positive, comparative, superlative',stars:0},
+      {id:'pronouns_kinds',emoji:'👥',name:'Pronouns (kinds)',sub:'Personal, possessive, reflexive',stars:0},
+      {id:'prepositions4',emoji:'📍',name:'Advanced Prepositions',sub:'At, by, for, with...',stars:0},
+    ]
+  },
+  5: {
+    label:'Preparatory', color:'blue',
+    banner:'linear-gradient(135deg,#2980B9,#3498DB)',
+    topics:[
+      {id:'modals',emoji:'🎲',name:'Modals',sub:'Can, could, should, must...',stars:0},
+      {id:'active_passive',emoji:'🔄',name:'Active vs Passive Voice',sub:'Transforming sentences',stars:0},
+      {id:'sva_complex',emoji:'🧩',name:'SVA in Complex Sentences',sub:'With noise phrases',stars:0},
+      {id:'direct_indirect',emoji:'💬',name:'Direct & Indirect Speech',sub:'Reporting what was said',stars:0},
+      {id:'clauses',emoji:'🔗',name:'Clauses & Phrases',sub:'Main vs subordinate',stars:0},
+    ]
+  },
+  6: {
+    label:'Middle', color:'purple',
+    banner:'linear-gradient(135deg,#7B2FBE,#9B59B6)',
+    topics:[
+      {id:'finite_nonfinite',emoji:'⚙️',name:'Finite vs Non-Finite Verbs',sub:'Gerunds, infinitives, participles',stars:0},
+      {id:'determiners',emoji:'🎯',name:'Determiners (Advanced)',sub:'Articles, demonstratives, quantifiers',stars:0},
+      {id:'trans_intrans',emoji:'➡️',name:'Transitive/Intransitive Verbs',sub:'Objects and action direction',stars:0},
+      {id:'tense_advanced',emoji:'⏳',name:'Advanced Tenses',sub:'Perfect and continuous forms',stars:0},
+      {id:'phrases',emoji:'🔤',name:'Phrase Types',sub:'Noun, verb, adjective phrases',stars:0},
+    ]
+  },
+  7: {
+    label:'Middle', color:'purple',
+    banner:'linear-gradient(135deg,#7B2FBE,#9B59B6)',
+    topics:[
+      {id:'parallelism',emoji:'⚖️',name:'Parallelism',sub:'Balanced sentence structures',stars:0},
+      {id:'conditionals',emoji:'🔀',name:'Conditional Clauses',sub:'If/Then logic in English',stars:0},
+      {id:'sva_noise',emoji:'🔊',name:'SVA with Noise Phrases',sub:'Tricky intervening clauses',stars:0},
+      {id:'clauses_kinds',emoji:'🔗',name:'Kinds of Clauses',sub:'Noun, adjective, adverb clauses',stars:0},
+      {id:'transformation',emoji:'🔁',name:'Sentence Transformation',sub:'Synthesis and expansion',stars:0},
+    ]
+  },
+  8: {
+    label:'Advanced', color:'purple',
+    banner:'linear-gradient(135deg,#7B2FBE,#9B59B6)',
+    topics:[
+      {id:'misplaced',emoji:'🚨',name:'Misplaced Modifiers',sub:'Correcting dangling modifiers',stars:0},
+      {id:'logical_comp',emoji:'🧠',name:'Logical Comparisons',sub:'GMAT-style comparison errors',stars:0},
+      {id:'reported',emoji:'💬',name:'Advanced Reported Speech',sub:'Complex tense backshift',stars:0},
+      {id:'coherence',emoji:'🧵',name:'Coherence & Cohesion',sub:'Paragraph unity and flow',stars:0},
+      {id:'error_spotting',emoji:'🔍',name:'Error Spotting',sub:'Identify and correct errors',stars:0},
+    ]
+  }
+};
+
+// LEARN SLIDES for "Tense Progression" (Grade 4 demo)
+// Each slide = ONE concept, big fonts, minimal text, one example max
+const S = {
+  hdr: (color, icon, text) => `<div class="section-hdr ${color}" style="margin:-32px -32px 28px;border-radius:0;font-size:1.3rem;padding:20px 28px;">${icon} ${text}</div>`,
+  def: (text) => `<div style="background:#f3e8ff;border-radius:18px;padding:22px 26px;margin-bottom:24px;border-left:5px solid var(--purple);">
+    <p style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.35rem;color:#3a0070;line-height:1.6;">${text}</p></div>`,
+  ex: (emoji, text) => `<div style="background:#f0fdf6;border-radius:16px;padding:20px 22px;border:2px solid #b7e9ca;display:flex;align-items:center;gap:16px;">
+    <span style="font-size:2.4rem;flex-shrink:0;">${emoji}</span>
+    <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.3rem;color:#1a5c3a;line-height:1.5;">${text}</span></div>`,
+  tip: (text) => `<div style="background:#FFF3CD;border-radius:16px;padding:18px 22px;margin-top:22px;display:flex;gap:12px;align-items:flex-start;">
+    <span style="font-size:1.6rem;flex-shrink:0;">💡</span>
+    <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#7B5800;line-height:1.5;">${text}</p></div>`,
+  wr: (wrong, right, why) => `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 20px;">
+    <div style="background:#ffeaea;border:2.5px solid #E74C3C;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:1.8rem;margin-bottom:8px;">😕</div>
+      <div style="font-size:0.72rem;font-weight:800;color:#c0392b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">❌ Wrong</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;color:#c0392b;">"${wrong}"</div>
+    </div>
+    <div style="background:#e8f8f0;border:2.5px solid #27AE60;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:1.8rem;margin-bottom:8px;">😊</div>
+      <div style="font-size:0.72rem;font-weight:800;color:#1e6e3e;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">✅ Correct</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;color:#1e6e3e;">"${right}"</div>
+    </div></div>
+    <div style="background:#f3e8ff;border-radius:14px;padding:14px 18px;border-left:4px solid var(--purple);">
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.05rem;color:#4a1a6e;line-height:1.5;">🔎 ${why}</p></div>`,
+  kw: (words) => `<div style="margin:16px 0;">${words.map(w=>`<span style="display:inline-block;background:var(--yellow);color:#7B3800;border-radius:10px;padding:6px 16px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.05rem;margin:4px;">${w}</span>`).join('')}</div>`,
+};
+
+const TENSE_SLIDES = [
+  {
+    type:'title',
+    content:`
+      <div style="text-align:center;padding:30px 10px 20px;">
+        <div style="font-size:5rem;margin-bottom:18px;">⏰</div>
+        <h2 style="font-family:'Fredoka One',cursive;font-size:2.8rem;background:linear-gradient(135deg,#FF6B9D,#7B2FBE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;">Tense Progression</h2>
+        <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.2rem;color:#666;margin-bottom:28px;">An Amazing Adventure Through Time! 🚀</p>
+        <div style="display:flex;justify-content:center;gap:12px;margin-bottom:28px;flex-wrap:wrap;">
+          <span style="background:#e8f8f0;color:#27AE60;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;padding:8px 22px;border-radius:50px;">🟢 Present</span>
+          <span style="background:#e8f4fd;color:#2980B9;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;padding:8px 22px;border-radius:50px;">🔵 Past</span>
+          <span style="background:#f3e8ff;color:#7B2FBE;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;padding:8px 22px;border-radius:50px;">🟣 Future</span>
+        </div>
+        <div style="text-align:center;margin-top:8px;">
+          <span style="background:#f3e8ff;color:#7B2FBE;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;padding:6px 20px;border-radius:50px;">Grade 4 📗</span>
+        </div>
+      </div>`
+  },
+  {
+    type:'concept',
+    content:`
+      ${S.hdr('green','⏰','What is a Tense?')}
+      ${S.def('A <strong>tense</strong> tells us <em>when</em> something happens —<br>in the <strong>past</strong>, <strong>present</strong>, or <strong>future</strong>.')}
+      ${S.ex('🧑','Ravi <span style="background:var(--yellow);border-radius:8px;padding:2px 10px;">plays</span> cricket every evening.')}
+      ${S.tip('The verb changes to show the time. That\'s the tense!')}`
+  },
+  {
+    type:'present',
+    content:`
+      ${S.hdr('green','🟢','Present Tense')}
+      ${S.def('Use <strong>Present Tense</strong> for things that happen <strong>regularly</strong> or are happening <strong>right now</strong>.')}
+      ${S.kw(['✨ every day','✨ always','✨ usually','✨ right now'])}
+      ${S.ex('🏫','Priya <span style="background:var(--yellow);border-radius:8px;padding:2px 10px;">goes</span> to school every day.')}
+      ${S.tip('Signal words like <strong>every day</strong> and <strong>always</strong> = Present Tense!')}`
+  },
+  {
+    type:'past',
+    content:`
+      ${S.hdr('blue','🔵','Past Tense')}
+      ${S.def('Use <strong>Past Tense</strong> for things that <strong>already happened</strong>. Most past verbs end in <strong>-ed</strong>.')}
+      ${S.kw(['✨ yesterday','✨ last week','✨ ago','✨ last year'])}
+      ${S.ex('🍽️','Priya <span style="background:var(--yellow);border-radius:8px;padding:2px 10px;">cooked</span> dal yesterday.')}
+      ${S.tip('See the word <strong>yesterday</strong>? That\'s your clue — use past tense!')}`
+  },
+  {
+    type:'future',
+    content:`
+      ${S.hdr('purple','🟣','Future Tense')}
+      ${S.def('Use <strong>Future Tense</strong> for things that <strong>will happen</strong> later. We use <strong>will</strong> before the verb.')}
+      ${S.kw(['✨ tomorrow','✨ next week','✨ will','✨ soon'])}
+      ${S.ex('🚌','We <span style="background:var(--yellow);border-radius:8px;padding:2px 10px;">will go</span> to school tomorrow.')}
+      ${S.tip('<strong>will + verb</strong> = Future Tense. It\'s that simple!')}`
+  },
+  {
+    type:'logic',
+    content:`
+      ${S.hdr('orange','🧠','Match the Verb to the Time!')}
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#555;margin-bottom:18px;">The time word in the sentence tells you which tense to use.</p>
+      ${S.wr('I eat breakfast yesterday.','I ate breakfast yesterday.','<strong>Yesterday</strong> = past time → use <strong>ate</strong>, not eat!')}
+    `
+  },
+  {
+    type:'indianism',
+    content:`
+      ${S.hdr('orange','🪤','Watch Out! Common Mistake')}
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#555;margin-bottom:18px;">This is a very common mistake in India. Can you spot it?</p>
+      ${S.wr('She is having two brothers.','She has two brothers.','<strong>Have</strong> for possession never uses -ing form. Always say "has" or "have"!')}
+      ${S.tip('Verbs like <strong>know, have, like, want</strong> never use -ing. They are called stative verbs.')}`
+  },
+  {
+    type:'summary',
+    content:`
+      ${S.hdr('purple','🌟','You\'re a Tense Champion!')}
+      <div style="display:flex;flex-direction:column;gap:14px;margin:4px 0 24px;">
+        <div style="background:#e8f8f0;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+          <span style="font-size:1.8rem;">🟢</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.15rem;color:#1a5c3a;">Present — for things happening now or regularly</span>
+        </div>
+        <div style="background:#e8f4fd;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+          <span style="font-size:1.8rem;">🔵</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.15rem;color:#1a3c5e;">Past — for things that already happened</span>
+        </div>
+        <div style="background:#f3e8ff;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+          <span style="font-size:1.8rem;">🟣</span>
+          <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.15rem;color:#4a1a6e;">Future — for things that will happen (use will!)</span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button class="cta-btn green-btn" style="font-size:1.1rem;padding:16px 36px;" onclick="goToPhase('practice')">Now Let's Practice! ✏️</button>
+      </div>`
+  }
+];
+
+// PRACTICE QUESTIONS
+const PRACTICE_QS = [
+  {
+    q: 'Priya ___ to school every day.',
+    blank: true,
+    options: ['go', 'goes', 'went'],
+    correct: 1,
+    explain: '✅ "She goes" — with he/she/it in present tense, we add -s to the verb!'
+  },
+  {
+    q: 'We ___ cricket in the park yesterday.',
+    blank: true,
+    options: ['play', 'plays', 'played'],
+    correct: 2,
+    explain: '✅ "Yesterday" tells us it\'s past tense, so we use "played"!'
+  },
+  {
+    q: 'Arjun ___ visit his grandmother next Sunday.',
+    blank: true,
+    options: ['will', 'did', 'was'],
+    correct: 0,
+    explain: '✅ "Next Sunday" is in the future, so we use "will"!'
+  },
+  {
+    q: 'The children ___ playing in the garden right now.',
+    blank: true,
+    options: ['is', 'are', 'were'],
+    correct: 1,
+    explain: '✅ "Children" is plural, so we use "are" with present continuous!'
+  },
+  {
+    q: 'Kavya ___ her homework before dinner last night.',
+    blank: true,
+    options: ['completes', 'completed', 'will complete'],
+    correct: 1,
+    explain: '✅ "Last night" signals past tense — use "completed"!'
+  },
+];
+
+// SORT IT (drag-drop simplified as click-to-sort)
+const SORT_ITEMS = [
+  { word: 'played', cat: 'past' },
+  { word: 'will run', cat: 'future' },
+  { word: 'eats', cat: 'present' },
+  { word: 'jumped', cat: 'past' },
+  { word: 'will sing', cat: 'future' },
+  { word: 'reads', cat: 'present' },
+  { word: 'walked', cat: 'past' },
+  { word: 'writes', cat: 'present' },
+];
+
+// QUIZ QUESTIONS
+const QUIZ_QS = [
+  { q: 'Choose the correct sentence:', diff:'easy', opts:['She go to school.','She goes to school.','She gone to school.','She going to school.'], ans:1, explain:'With "she", present tense verb takes -s → "goes".' },
+  { q: 'Which word signals past tense?', diff:'easy', opts:['Tomorrow','Every day','Yesterday','Always'], ans:2, explain:'"Yesterday" always refers to past time.' },
+  { q: 'Fill in: Ravi ___ his lunch an hour ago.', diff:'easy', opts:['eat','eats','ate','will eat'], ans:2, explain:'"An hour ago" = past → "ate" (past form of eat).' },
+  { q: 'Which sentence uses present continuous correctly?', diff:'medium', opts:['She is knowing the answer.','They are playing cricket now.','He is having two dogs.','I am understanding now.'], ans:1, explain:'Only action verbs use continuous forms. Stative verbs like "know" and "have" do not.' },
+  { q: 'Spot the tense error: "We are living here since 2015."', diff:'medium', opts:['are living → live','since → for','No error','We → I'], ans:0, explain:'With "since", use "have been living" — present perfect continuous.' },
+  { q: '"I am knowing him for years." What is wrong?', diff:'medium', opts:['Verb tense','Subject','No error','Object'], ans:0, explain:'"Know" is stative — never use continuous form. Say "I have known him for years."' },
+  { q: 'Which is CORRECT? (Indianism trap)', diff:'hard', opts:['Yesterday I have eaten biryani.','Yesterday I had eaten biryani already.','Yesterday I ate biryani.','Yesterday I was eating biryani.'], ans:2, explain:'"Yesterday" requires simple past — "ate". Don\'t use present perfect with "yesterday".' },
+  { q: 'Choose the correct future tense form: Priya ___ to Mumbai next month.', diff:'hard', opts:['go','goes','went','will go'], ans:3, explain:'"Next month" is future → use "will go".' },
+  { q: 'Error correction: "He don\'t like spicy food."', diff:'hard', opts:['don\'t → doesn\'t','He → She','like → liked','No error'], ans:0, explain:'With "he/she/it", use "doesn\'t" in present tense, not "don\'t".' },
+];
+
+// ============ STATE ============
+let currentGrade = 4;
+let currentTopic = null;
+let currentPhase = 'learn';
+let currentSlide = 0;
+let totalSlides = 5;
+let xp = 120;
+let streak = 3;
+let practiceIdx = 0;
+let practiceScore = 0;
+let quizIdx = 0;
+let quizScore = 0;
+let quizBreakdown = {easy:0,medium:0,hard:0};
+
+// ============ UTILS ============
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  const navCenter = document.getElementById('navCenter');
+  navCenter.style.display = (id==='hub' && currentPhase==='learn') ? 'flex' : 'none';
+  updateRainbow();
+}
+
+function goHome() {
+  showScreen('home');
+  document.getElementById('navCenter').style.display = 'none';
+}
+
+function updateXP() {
+  document.getElementById('xpDisplay').textContent = xp;
+  document.getElementById('streakDisplay').textContent = streak;
+}
+
+function floatXP(x, y) {
+  const el = document.getElementById('xpFloat');
+  el.style.left = (x||window.innerWidth/2-20)+'px';
+  el.style.top = (y||300)+'px';
+  el.classList.remove('anim');
+  void el.offsetWidth;
+  el.classList.add('anim');
+}
+
+function addXP(amt) {
+  xp += amt;
+  updateXP();
+  floatXP(window.innerWidth/2-30);
+}
+
+function updateRainbow() {
+  const pct = Math.min(100, Math.round((xp/300)*100));
+  document.getElementById('rainbowFill').style.width = pct + '%';
+}
+
+function confetti() {
+  const colors = ['#FF6B9D','#FFD166','#27AE60','#3498DB','#9B59B6','#E67E22'];
+  for(let i=0;i<40;i++){
+    const d = document.createElement('div');
+    d.className = 'confetti-piece';
+    d.style.cssText = `left:${Math.random()*100}vw;top:-20px;background:${colors[~~(Math.random()*colors.length)]};transform:rotate(${Math.random()*360}deg);animation-delay:${Math.random()*0.5}s;animation-duration:${1.5+Math.random()*1}s;`;
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(), 2500);
+  }
+}
+
+// ============ GRADE / TOPIC SELECT ============
+function selectGrade(g) {
+  currentGrade = g;
+  const data = CURRICULUM[g];
+  const gradeBanner = document.getElementById('gradeBanner');
+  gradeBanner.style.background = data.banner;
+  document.getElementById('gradeTitle').textContent = `Grade ${g} ${['','🌱','🌿','🔵','🎯','🧩','⚙️','⚖️','🧠'][g]}`;
+  document.getElementById('gradeSubtitle').textContent = `${data.label} Level — ${data.topics.length} Topics`;
+
+  const topicList = document.getElementById('topicList');
+  topicList.innerHTML = '';
+  data.topics.forEach(t => {
+    const stars = '⭐'.repeat(t.stars) + '☆'.repeat(3-t.stars);
+    topicList.innerHTML += `
+      <div class="topic-card" onclick="selectTopic('${t.id}','${t.emoji}','${t.name}')">
+        <span class="t-emoji">${t.emoji}</span>
+        <div class="t-info">
+          <div class="t-name">${t.name}</div>
+          <div class="t-sub">${t.sub}</div>
+        </div>
+        <span class="t-stars">${stars}</span>
+        <span class="t-xp">+150 XP</span>
+      </div>`;
+  });
+  showScreen('topics');
+}
+
+function selectTopic(id, emoji, name) {
+  currentTopic = id;
+  document.getElementById('hubEmoji').textContent = emoji;
+  document.getElementById('hubTitle').textContent = name;
+  currentPhase = 'learn';
+  currentSlide = 0;
+  practiceIdx = 0;
+  practiceScore = 0;
+  quizIdx = 0;
+  quizScore = 0;
+  quizBreakdown = {easy:0,medium:0,hard:0};
+  setPhase('learn', document.querySelectorAll('.phase-tab')[0]);
+  showScreen('hub');
+}
+
+// ============ PHASE SYSTEM ============
+function setPhase(phase, tab) {
+  currentPhase = phase;
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  if(tab) tab.classList.add('active');
+  document.getElementById('navCenter').style.display = 'none';
+
+  const content = document.getElementById('phaseContent');
+  if(phase==='learn') renderLearn(content);
+  else if(phase==='practice') renderPractice(content);
+  else if(phase==='listen') renderListen(content);
+  else if(phase==='dailyuse') renderDailyUse(content);
+  else if(phase==='quiz') renderQuiz(content);
+  else if(phase==='assignment') renderAssignment(content);
+}
+
+function goToPhase(phase) {
+  const tabs = document.querySelectorAll('.phase-tab');
+  const map = {learn:0,practice:1,listen:2,dailyuse:3,quiz:4,assignment:5};
+  setPhase(phase, tabs[map[phase]]);
+}
+
+// ============ LEARN ============
+function renderLearn(container) {
+  totalSlides = TENSE_SLIDES.length;
+  // Patch the grade badge dynamically on the title slide
+  const gradeEmojis = ['','📗','📗','📘','📘','📘','📙','📙','📙'];
+  const patchedSlides = TENSE_SLIDES.map((s,i) => {
+    if(s.type === 'title') {
+      return {...s, content: s.content.replace(/Grade \d+ 📗|Grade \d+ 📘|Grade \d+ 📙/g, `Grade ${currentGrade} ${gradeEmojis[currentGrade]||'📗'}`)};
+    }
+    return s;
+  });
+  let dots = patchedSlides.map((s,i)=>`<div class="dot ${i===currentSlide?'active':i<currentSlide?'done':''}" onclick="goToSlide(${i})"></div>`).join('');
+  container.innerHTML = `
+    <div class="slide-wrapper">
+      ${patchedSlides.map((s,i)=>`<div class="slide ${i===currentSlide?'active':''}" id="slide-${i}">${s.content}</div>`).join('')}
+    </div>
+    <div class="dot-progress" id="dotProgress" style="margin-bottom:16px;">${dots}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px;">
+      <button class="nav-arrow" onclick="prevSlide()" style="background:var(--purple);color:#fff;width:44px;height:44px;font-size:1.4rem;box-shadow:0 4px 14px rgba(123,47,190,0.3);">‹</button>
+      <span class="nav-slide-badge" id="slideCounter" style="background:var(--purple);color:#fff;font-size:0.9rem;padding:6px 18px;">Slide ${currentSlide+1} / ${totalSlides}</span>
+      <button class="nav-arrow" onclick="nextSlide()" style="background:var(--purple);color:#fff;width:44px;height:44px;font-size:1.4rem;box-shadow:0 4px 14px rgba(123,47,190,0.3);">›</button>
+    </div>
+  `;
+}
+
+function goToSlide(i) {
+  const prev = document.getElementById('slide-'+currentSlide);
+  if(prev) prev.classList.remove('active');
+  currentSlide = i;
+  const next = document.getElementById('slide-'+currentSlide);
+  if(next) next.classList.add('active');
+  updateSlideCounter();
+  updateDots();
+}
+
+function prevSlide() {
+  if(currentSlide > 0) goToSlide(currentSlide - 1);
+}
+
+function nextSlide() {
+  if(currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+  else {
+    // Completed learn
+    addXP(50);
+    document.getElementById('ring-learn').style.display = 'block';
+    alert('🎉 Learn phase complete! +50 XP earned!');
+    goToPhase('practice');
+  }
+}
+
+function updateSlideCounter() {
+  const el = document.getElementById('slideCounter');
+  if(el) el.textContent = `Slide ${currentSlide+1} / ${totalSlides}`;
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll('#dotProgress .dot');
+  dots.forEach((d,i)=>{
+    d.className = 'dot' + (i===currentSlide?' active':i<currentSlide?' done':'');
+  });
+}
+
+// ============ PRACTICE ============
+function renderPractice(container) {
+  if(practiceIdx >= PRACTICE_QS.length) {
+    renderPracticeComplete(container); return;
+  }
+  const q = PRACTICE_QS[practiceIdx];
+  const qText = q.blank ? q.q.replace('___', '<span class="blank">___</span>') : q.q;
+  const dots = PRACTICE_QS.map((p,i)=>`<div class="dot ${i===practiceIdx?'active':i<practiceIdx?'done':''}"></div>`).join('');
+
+  container.innerHTML = `
+    <div class="section-hdr blue" style="margin:-32px -32px 24px;border-radius:0;">✏️ Fill in the Blanks <span style="margin-left:auto;font-size:0.82rem;opacity:0.85">Q ${practiceIdx+1} / ${PRACTICE_QS.length}</span></div>
+    <p class="practice-q">${qText}</p>
+    <div class="option-btns" id="optBtns">
+      ${q.options.map((o,i)=>`<button class="opt-btn" onclick="checkAnswer(${i})"><span style="background:#f3e8ff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:var(--purple);flex-shrink:0">${['A','B','C'][i]}</span>${o}</button>`).join('')}
+    </div>
+    <div class="feedback-box" id="feedbackBox"></div>
+    <div id="nextPracticeBtn" style="display:none;margin-top:18px;text-align:right;">
+      <button class="cta-btn sm" onclick="nextPractice()">Next →</button>
+    </div>
+    <div class="dot-progress" style="margin-top:20px;">${dots}</div>
+  `;
+}
+
+function checkAnswer(chosen) {
+  const q = PRACTICE_QS[practiceIdx];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  const fb = document.getElementById('feedbackBox');
+  if(chosen===q.correct) {
+    btns[chosen].classList.add('correct');
+    fb.className='feedback-box correct show';
+    fb.textContent = q.explain;
+    addXP(10);
+    practiceScore++;
+  } else {
+    btns[chosen].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    fb.className='feedback-box wrong show';
+    fb.textContent = '❌ Not quite! ' + q.explain;
+  }
+  document.getElementById('nextPracticeBtn').style.display='block';
+}
+
+function nextPractice() {
+  practiceIdx++;
+  const content = document.getElementById('phaseContent');
+  renderPractice(content);
+}
+
+function renderPracticeComplete(container) {
+  const pct = Math.round((practiceScore/PRACTICE_QS.length)*100);
+  const stars = pct>=90?3:pct>=60?2:1;
+  addXP(30);
+  document.getElementById('ring-practice').style.display='block';
+  container.innerHTML = `
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-size:3.5rem;margin-bottom:12px;">🎉</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--purple);margin-bottom:6px;">Practice Done!</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;color:#444;margin-bottom:16px;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)} — ${practiceScore}/${PRACTICE_QS.length} correct!</div>
+      <div class="score-xp">⚡ +30 XP Earned!</div>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+        <button class="cta-btn sm" onclick="practiceIdx=0;practiceScore=0;goToPhase('practice')">🔄 Try Again</button>
+        <button class="cta-btn sm green-btn" onclick="goToPhase('listen')">🎧 Listening →</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============ DAILY USE ============
+const DAILY_SLIDES = [
+  {
+    label: '📖 Story Mode',
+    content: `
+      <div class="section-hdr pink" style="margin:-32px -32px 28px;border-radius:0;font-size:1.3rem;padding:20px 28px;">🌅 Priya's Morning</div>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#555;margin-bottom:20px;">📖 Read the story. The highlighted words show the tense!</p>
+      <div class="story-panel" style="padding:24px 26px;">
+        <span class="story-emoji" style="font-size:2.8rem;margin-bottom:14px;display:block;">🌅</span>
+        <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.9;color:#2c2c2c;">
+          Every morning, Priya <span class="hl" style="font-size:1.3rem;padding:3px 12px;">wakes up</span> at 6 o'clock.
+          Yesterday, she <span class="hl" style="font-size:1.3rem;padding:3px 12px;">forgot</span> her lunch box.
+          Tomorrow, she <span class="hl" style="font-size:1.3rem;padding:3px 12px;">will remember</span> to pack it!
+        </p>
+      </div>
+      <div class="tip-box" style="margin-top:20px;">
+        <span>💡</span>
+        <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#7B5800;line-height:1.5;">
+          <strong>wakes up</strong> = Present &nbsp;|&nbsp; <strong>forgot</strong> = Past &nbsp;|&nbsp; <strong>will remember</strong> = Future
+        </p>
+      </div>`
+  },
+  {
+    label: '🏏 Ravi\'s Story',
+    content: `
+      <div class="section-hdr pink" style="margin:-32px -32px 28px;border-radius:0;font-size:1.3rem;padding:20px 28px;">🏏 Ravi & Cricket</div>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#555;margin-bottom:20px;">📖 Can you spot which tense each highlighted word is?</p>
+      <div class="story-panel" style="background:linear-gradient(135deg,#e8f4fd,#d6eaf8);border-color:#a9cce3;padding:24px 26px;">
+        <span class="story-emoji" style="font-size:2.8rem;margin-bottom:14px;display:block;">🏏</span>
+        <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.9;color:#2c2c2c;">
+          Ravi <span class="hl" style="font-size:1.3rem;padding:3px 12px;">loves</span> cricket.
+          Last Sunday, his team <span class="hl" style="font-size:1.3rem;padding:3px 12px;">won</span> the match!
+          Next week, they <span class="hl" style="font-size:1.3rem;padding:3px 12px;">will play</span> in the finals.
+        </p>
+      </div>
+      <div class="tip-box" style="margin-top:20px;">
+        <span>💡</span>
+        <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#7B5800;line-height:1.5;">
+          <strong>loves</strong> = Present &nbsp;|&nbsp; <strong>won</strong> = Past &nbsp;|&nbsp; <strong>will play</strong> = Future
+        </p>
+      </div>`
+  },
+  {
+    label: '🗣️ Conversation',
+    content: `
+      <div class="section-hdr pink" style="margin:-32px -32px 28px;border-radius:0;font-size:1.3rem;padding:20px 28px;">🗣️ Tara & Ravi Talk</div>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#555;margin-bottom:20px;">Listen to their conversation. Which tenses do they use?</p>
+      <div class="speech-bubble" style="font-size:1.2rem;padding:18px 22px;margin-bottom:14px;">
+        <div class="spk" style="font-size:1rem;">🙋 Tara</div>
+        "Ravi, did you <strong>finish</strong> your homework yesterday?"
+      </div>
+      <div class="speech-bubble right" style="font-size:1.2rem;padding:18px 22px;margin-bottom:14px;">
+        <div class="spk" style="font-size:1rem;color:var(--blue);">🙋 Ravi</div>
+        "No! I <strong>will finish</strong> it tonight, I promise!"
+      </div>
+      <div class="tip-box" style="margin-top:20px;">
+        <span>💡</span>
+        <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;color:#7B5800;line-height:1.5;">
+          <strong>did finish</strong> = Past &nbsp;|&nbsp; <strong>will finish</strong> = Future
+        </p>
+      </div>`
+  },
+  {
+    label: '🧙 Guru\'s Tip',
+    content: `
+      <div class="section-hdr pink" style="margin:-32px -32px 28px;border-radius:0;font-size:1.3rem;padding:20px 28px;">🧙 Grammar Guru Says!</div>
+      <div class="guru-bubble" style="padding:28px;margin:0 0 24px;">
+        <div class="guru-avatar" style="font-size:3.5rem;">🧙</div>
+        <div class="guru-text" style="font-size:1.25rem;line-height:1.7;">
+          <strong>Tonight at dinner</strong>, try using all three tenses!<br><br>
+          🟢 "I <em>eat</em> dal every day."<br>
+          🔵 "Today I <em>ate</em> chapati."<br>
+          🟣 "Tomorrow I <em>will eat</em> biryani!"
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:8px;">
+        <button class="cta-btn orange-btn" style="font-size:1.1rem;padding:16px 36px;" onclick="goToPhase('quiz')">🏆 Take the Quiz →</button>
+      </div>`
+  }
+];
+
+let dailySlide = 0;
+
+function renderDailyUse(container) {
+  document.getElementById('ring-dailyuse').style.display='block';
+  dailySlide = 0;
+  addXP(20);
+  renderDailySlide(container);
+}
+
+function renderDailySlide(container) {
+  const total = DAILY_SLIDES.length;
+  const s = DAILY_SLIDES[dailySlide];
+  const dots = DAILY_SLIDES.map((_,i) =>
+    `<div class="dot ${i===dailySlide?'active':i<dailySlide?'done':''}" onclick="goDailySlide(${i})"></div>`
+  ).join('');
+
+  container.innerHTML = `
+    <div class="slide-wrapper">
+      <div class="slide active">${s.content}</div>
+    </div>
+    <div class="dot-progress" id="dailyDotProgress" style="margin-bottom:16px;">${dots}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px;">
+      <button class="nav-arrow" onclick="goDailySlide(${dailySlide-1})" ${dailySlide===0?'style="opacity:0.35;pointer-events:none;"':''} style="background:var(--pink);color:#fff;width:44px;height:44px;font-size:1.4rem;box-shadow:0 4px 14px rgba(255,107,157,0.3);">‹</button>
+      <span class="nav-slide-badge" style="background:var(--pink);color:#fff;font-size:0.9rem;padding:6px 18px;">Card ${dailySlide+1} / ${total}</span>
+      <button class="nav-arrow" onclick="goDailySlide(${dailySlide+1})" ${dailySlide===total-1?'style="opacity:0.35;pointer-events:none;"':''} style="background:var(--pink);color:#fff;width:44px;height:44px;font-size:1.4rem;box-shadow:0 4px 14px rgba(255,107,157,0.3);">›</button>
+    </div>
+  `;
+}
+
+function goDailySlide(i) {
+  const total = DAILY_SLIDES.length;
+  if(i < 0 || i >= total) return;
+  dailySlide = i;
+  const container = document.getElementById('phaseContent');
+  renderDailySlide(container);
+}
+
+// ============ QUIZ ============
+function renderQuiz(container) {
+  if(quizIdx >= QUIZ_QS.length) {
+    renderQuizScore(container); return;
+  }
+  const q = QUIZ_QS[quizIdx];
+  const diffMap = {easy:'🟢 Easy',medium:'🟡 Medium',hard:'🔴 Hard'};
+  container.innerHTML = `
+    <div class="section-hdr orange" style="margin:-32px -32px 20px;border-radius:0;">🏆 Quiz — Tense Progression</div>
+    <span class="q-counter">Q ${quizIdx+1} / ${QUIZ_QS.length}</span>
+    <span class="quiz-diff ${q.diff}">${diffMap[q.diff]}</span>
+    <p class="quiz-q">${q.q}</p>
+    <div class="quiz-opts" id="quizOpts">
+      ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="checkQuiz(${i})">${['A','B','C','D'][i]}. ${o}</button>`).join('')}
+    </div>
+    <div class="feedback-box" id="quizFeedback"></div>
+    <div id="quizNextBtn" style="display:none;margin-top:18px;text-align:right;">
+      <button class="cta-btn sm" onclick="nextQuiz()">Next →</button>
+    </div>
+  `;
+}
+
+function checkQuiz(chosen) {
+  const q = QUIZ_QS[quizIdx];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(b=>b.disabled=true);
+  const fb = document.getElementById('quizFeedback');
+  if(chosen===q.ans) {
+    btns[chosen].classList.add('correct');
+    fb.className='feedback-box correct show';
+    fb.textContent = '✅ ' + q.explain;
+    addXP(10);
+    quizScore++;
+    quizBreakdown[q.diff]++;
+  } else {
+    btns[chosen].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.className='feedback-box wrong show';
+    fb.textContent = '❌ ' + q.explain;
+  }
+  document.getElementById('quizNextBtn').style.display='block';
+}
+
+function nextQuiz() {
+  quizIdx++;
+  const content = document.getElementById('phaseContent');
+  renderQuiz(content);
+}
+
+function renderQuizScore(container) {
+  const total = QUIZ_QS.length;
+  const pct = Math.round((quizScore/total)*100);
+  const stars = pct>=80?3:pct>=50?2:1;
+  const msg = pct>=80?'Outstanding! 🌟':pct>=50?'Good effort! 💪':'Keep practising! 🔥';
+  addXP(pct>=80?80:pct>=50?50:20);
+  if(pct>=80) { confetti(); document.getElementById('ring-quiz').style.display='block'; }
+
+  const eTotal=QUIZ_QS.filter(q=>q.diff==='easy').length;
+  const mTotal=QUIZ_QS.filter(q=>q.diff==='medium').length;
+  const hTotal=QUIZ_QS.filter(q=>q.diff==='hard').length;
+
+  container.innerHTML = `
+    <div class="score-hero">
+      ${pct>=80?'<div style="font-size:3rem;margin-bottom:8px;">🏆</div>':''}
+      <div class="score-num">${pct}%</div>
+      <div class="score-stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+      <div class="score-msg">${msg}</div>
+      <div class="score-xp">⚡ +${pct>=80?80:pct>=50?50:20} XP Earned!</div>
+    </div>
+    <div class="breakdown-grid">
+      <div class="breakdown-box easy">
+        <div class="bd-num" style="color:#27AE60;">${quizBreakdown.easy}/${eTotal}</div>
+        <div class="bd-lbl">🟢 Easy</div>
+      </div>
+      <div class="breakdown-box medium">
+        <div class="bd-num" style="color:#E67E22;">${quizBreakdown.medium}/${mTotal}</div>
+        <div class="bd-lbl">🟡 Medium</div>
+      </div>
+      <div class="breakdown-box hard">
+        <div class="bd-num" style="color:#E74C3C;">${quizBreakdown.hard}/${hTotal}</div>
+        <div class="bd-lbl">🔴 Hard</div>
+      </div>
+    </div>
+    ${pct<60?`<div class="tip-box"><span>💡</span><p>Looks like tenses need more practice! Click <strong>Learn</strong> again to review the concept.</p></div>`:''}
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+      <button class="cta-btn sm" onclick="quizIdx=0;quizScore=0;quizBreakdown={easy:0,medium:0,hard:0};goToPhase('quiz')">🔄 Try Again</button>
+      <button class="cta-btn sm green-btn" onclick="goToPhase('assignment')">📄 Get Assignment →</button>
+    </div>
+  `;
+}
+
+// ============ ASSIGNMENT ============
+function renderAssignment(container) {
+  container.innerHTML = `
+    <div class="section-hdr purple" style="margin:-32px -32px 24px;border-radius:0;">📄 Assignment — Tense Progression</div>
+    <p style="font-family:'Nunito',sans-serif;font-weight:600;font-size:0.9rem;color:#666;margin-bottom:18px;">Select a level to preview the worksheet, then download as PDF.</p>
+
+    <div class="assign-level" onclick="previewWorksheet(1)" style="cursor:pointer;" id="al-1">
+      <div class="al-info">
+        <div class="al-title">📗 Level 1 — Starter</div>
+        <div class="al-desc">Fill in the blanks, circle the correct word, match columns</div>
+      </div>
+      <button class="dl-btn" onclick="event.stopPropagation();previewWorksheet(1)">👁️ Preview</button>
+    </div>
+    <div class="assign-level" onclick="previewWorksheet(2)" style="cursor:pointer;" id="al-2">
+      <div class="al-info">
+        <div class="al-title">📘 Level 2 — Explorer</div>
+        <div class="al-desc">Error correction, sentence rewriting, short answers</div>
+      </div>
+      <button class="dl-btn" onclick="event.stopPropagation();previewWorksheet(2)">👁️ Preview</button>
+    </div>
+    <div class="assign-level" onclick="previewWorksheet(3)" style="cursor:pointer;" id="al-3">
+      <div class="al-info">
+        <div class="al-title">📙 Level 3 — Champion</div>
+        <div class="al-desc">Paragraph editing, creative writing, GMAT-style correction</div>
+      </div>
+      <button class="dl-btn" onclick="event.stopPropagation();previewWorksheet(3)">👁️ Preview</button>
+    </div>
+
+    <div id="wsPreviewArea" style="display:none;margin-top:24px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:#2c2c2c;" id="wsPreviewLabel">📄 Preview</div>
+        <button class="dl-btn" onclick="downloadAsPDF()" style="background:var(--green);gap:8px;">⬇️ Download PDF</button>
+      </div>
+      <div id="wsPreviewContent" class="ws-preview"></div>
+    </div>
+  `;
+}
+
+function previewWorksheet(level) {
+  addXP(5);
+  // Highlight selected level card
+  [1,2,3].forEach(l => {
+    const el = document.getElementById('al-'+l);
+    if(el) el.style.borderColor = l===level ? 'var(--purple)' : 'transparent';
+  });
+
+  const levelNames = {1:'Starter', 2:'Explorer', 3:'Champion'};
+  const levelEmoji = {1:'📗', 2:'📘', 3:'📙'};
+  const area = document.getElementById('wsPreviewArea');
+  const content = document.getElementById('wsPreviewContent');
+  const label = document.getElementById('wsPreviewLabel');
+
+  label.textContent = `${levelEmoji[level]} Level ${level} — ${levelNames[level]}`;
+  content.innerHTML = buildWsPage(level, WS_CONTENT[level]);
+  area.style.display = 'block';
+  area.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function downloadAsPDF() {
+  const content = document.getElementById('wsPreviewContent');
+  if(!content || !content.innerHTML.trim()) return;
+  const printWin = window.open('', '_blank');
+  printWin.document.write(`<!DOCTYPE html><html><head>
+    <meta charset="UTF-8">
+    <title>Lingofy — Worksheet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Nunito', sans-serif; background: #fff; color: #111; padding: 36px 44px; font-size: 1rem; }
+      .ws-page { max-width: 720px; margin: 0 auto; }
+      .ws-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #333; padding-bottom: 14px; margin-bottom: 24px; }
+      .ws-brand { display:flex; align-items:center; gap:8px; font-family: 'Fredoka One', cursive; color: #7B2FBE; font-size: 1.4rem; }
+      .ws-topic { font-size: 0.88rem; color: #555; margin-top: 3px; font-weight: 700; }
+      .ws-meta { font-size: 0.92rem; color: #333; text-align: right; line-height: 1.9; font-weight: 700; }
+      .ws-meta .meta-line { border-bottom: 1.5px solid #555; display: inline-block; width: 140px; margin-left: 6px; }
+      .level-badge { display:inline-block; padding:4px 16px; border-radius:50px; font-size:0.82rem; font-weight:900; margin-top:6px; }
+      .level-1 { background:#e8f8f0; color:#1e6e3e; }
+      .level-2 { background:#e8f4fd; color:#1a4a7a; }
+      .level-3 { background:#FFF3CD; color:#7B5800; }
+      .section-title { font-weight:900; font-size:1rem; color:#2c2c2c; margin:22px 0 12px; padding:8px 14px; border-left:4px solid #7B2FBE; background:#f9f5ff; border-radius:0 8px 8px 0; }
+      .ws-q { margin-bottom:18px; font-size:0.97rem; line-height:1.85; font-weight:600; color:#222; }
+      .wq-num { font-weight:900; color:#7B2FBE; margin-right:4px; }
+      .wq-line { border-bottom:1.5px solid #444; display:inline-block; width:180px; margin-left:4px; vertical-align:bottom; }
+      .para-box { background:#f9f9f9; border:1.5px solid #ccc; border-radius:8px; padding:18px; font-size:0.97rem; line-height:2.4; margin-bottom:18px; }
+      .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.95rem; font-weight:600; margin-bottom:18px; }
+      u { text-decoration:underline; }
+      button { display:none !important; }
+    </style>
+  </head><body>${content.innerHTML}</body></html>`);
+  printWin.document.close();
+  printWin.focus();
+  setTimeout(() => { printWin.print(); }, 700);
+}
+
+const WS_CONTENT = {
+  1: `
+    <p style="font-weight:800;margin-bottom:14px;font-size:1rem;color:#333;">Section A: Fill in the Blanks — Choose the correct tense form from the options given.</p>
+    <div class="ws-q"><span class="wq-num">1.</span> Priya ___ (go / goes / went) to school every day. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">2.</span> We ___ (play / played / will play) cricket in the park yesterday. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">3.</span> Arjun ___ (visit / visited / will visit) his grandmother next Sunday. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">4.</span> The children ___ (is / are / were) eating lunch right now. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">5.</span> I ___ (study / studied / will study) for the exam last night. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">6.</span> Ravi ___ (loves / loved / will love) cricket every weekend. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">7.</span> They ___ (finish / finished / will finish) the project by tomorrow. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">8.</span> Kavya ___ (drink / drank / will drink) mango juice yesterday afternoon. <span class="wq-line"></span></div>
+
+    <p style="font-weight:800;margin:22px 0 12px;font-size:1rem;color:#333;">Section B: Match the signal word to its tense.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:0.95rem;font-weight:600;">
+      <div>1. Yesterday &nbsp;&nbsp; ___</div><div>A. Future Tense</div>
+      <div>2. Every day &nbsp;&nbsp; ___</div><div>B. Past Tense</div>
+      <div>3. Tomorrow &nbsp;&nbsp; ___</div><div>C. Present Tense</div>
+      <div>4. Last week &nbsp;&nbsp; ___</div><div>D. Past Tense</div>
+      <div>5. Right now &nbsp;&nbsp; ___</div><div>E. Present Tense</div>
+    </div>
+
+    <p style="font-weight:800;margin:22px 0 12px;font-size:1rem;color:#333;">Section C: Circle True or False.</p>
+    <div class="ws-q"><span class="wq-num">1.</span> "She goes to school yesterday." — This sentence is correct. &nbsp;&nbsp; <strong>True / False</strong></div>
+    <div class="ws-q"><span class="wq-num">2.</span> "will" is used for future tense. &nbsp;&nbsp; <strong>True / False</strong></div>
+    <div class="ws-q"><span class="wq-num">3.</span> "played" is a past tense word. &nbsp;&nbsp; <strong>True / False</strong></div>`,
+
+  2: `
+    <p style="font-weight:800;margin-bottom:14px;font-size:1rem;color:#333;">Section A: Identify and correct the tense error in each sentence.</p>
+    <div class="ws-q"><span class="wq-num">1.</span> "Yesterday I have eaten biryani."<br>Error: <span class="wq-line" style="width:160px;"></span> &nbsp; Correction: <span class="wq-line" style="width:200px;"></span></div>
+    <div class="ws-q"><span class="wq-num">2.</span> "She is knowing the answer since morning."<br>Error: <span class="wq-line" style="width:160px;"></span> &nbsp; Correction: <span class="wq-line" style="width:200px;"></span></div>
+    <div class="ws-q"><span class="wq-num">3.</span> "He will went to Mumbai last week."<br>Error: <span class="wq-line" style="width:160px;"></span> &nbsp; Correction: <span class="wq-line" style="width:200px;"></span></div>
+    <div class="ws-q"><span class="wq-num">4.</span> "They are playing cricket last Sunday."<br>Error: <span class="wq-line" style="width:160px;"></span> &nbsp; Correction: <span class="wq-line" style="width:200px;"></span></div>
+    <div class="ws-q"><span class="wq-num">5.</span> "I am having two brothers."<br>Error: <span class="wq-line" style="width:160px;"></span> &nbsp; Correction: <span class="wq-line" style="width:200px;"></span></div>
+
+    <p style="font-weight:800;margin:22px 0 12px;font-size:1rem;color:#333;">Section B: Rewrite each sentence in the tense mentioned.</p>
+    <div class="ws-q"><span class="wq-num">6.</span> "I play cricket." → Past Tense:<br><span class="wq-line" style="width:88%;display:inline-block;"></span></div>
+    <div class="ws-q"><span class="wq-num">7.</span> "She studied hard." → Future Tense:<br><span class="wq-line" style="width:88%;display:inline-block;"></span></div>
+    <div class="ws-q"><span class="wq-num">8.</span> "Ravi will visit Delhi." → Past Tense:<br><span class="wq-line" style="width:88%;display:inline-block;"></span></div>
+    <div class="ws-q"><span class="wq-num">9.</span> "They eat mangoes." → Future Tense:<br><span class="wq-line" style="width:88%;display:inline-block;"></span></div>
+
+    <p style="font-weight:800;margin:22px 0 12px;font-size:1rem;color:#333;">Section C: Choose the correct sentence (A or B).</p>
+    <div class="ws-q"><span class="wq-num">10.</span> A. "She go to market yesterday."&nbsp;&nbsp; B. "She went to market yesterday." &nbsp;&nbsp; Answer: ___</div>
+    <div class="ws-q"><span class="wq-num">11.</span> A. "I will ate dinner tonight."&nbsp;&nbsp; B. "I will eat dinner tonight." &nbsp;&nbsp; Answer: ___</div>`,
+
+  3: `
+    <p style="font-weight:800;margin-bottom:12px;font-size:1rem;color:#333;">Section A: Edit the paragraph — find and fix all 6 tense errors. Underline the error and write the correction above it.</p>
+    <div style="background:#f9f9f9;border:1.5px solid #ccc;border-radius:8px;padding:18px;font-size:1rem;line-height:2.2;margin-bottom:18px;">
+      Last Monday, our school <u>have</u> a sports day. All the students <u>are enjoying</u> themselves very much.
+      Priya <u>win</u> the 100m race and <u>is feeling</u> very happy at that time.
+      Her coach say she trained really hard the week before. I think she <u>will win</u> the same race last year too.
+    </div>
+
+    <p style="font-weight:800;margin-bottom:12px;font-size:1rem;color:#333;">Section B: Fill in the blanks using the correct form of the verb in brackets.</p>
+    <div class="ws-q"><span class="wq-num">1.</span> By the time Ravi arrived, Priya already ___ (leave) the classroom. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">2.</span> Every morning, our teacher ___ (check) our homework carefully. <span class="wq-line"></span></div>
+    <div class="ws-q"><span class="wq-num">3.</span> The school ___ (organise) a science fair next Friday. <span class="wq-line"></span></div>
+
+    <p style="font-weight:800;margin:22px 0 12px;font-size:1rem;color:#333;">Section C: GMAT-Style — Choose the option that corrects the underlined portion.</p>
+    <div class="ws-q"><span class="wq-num">4.</span> "She <u>is having</u> three pets at home."<br>
+    A. has &nbsp;&nbsp; B. have &nbsp;&nbsp; C. had been having &nbsp;&nbsp; D. No error &nbsp;&nbsp; Answer: ___</div>
+    <div class="ws-q"><span class="wq-num">5.</span> "He <u>don't</u> like cold weather."<br>
+    A. doesn't &nbsp;&nbsp; B. didn't liked &nbsp;&nbsp; C. not like &nbsp;&nbsp; D. No error &nbsp;&nbsp; Answer: ___</div>
+    <div class="ws-q"><span class="wq-num">6.</span> "Yesterday, she <u>has gone</u> to the market."<br>
+    A. went &nbsp;&nbsp; B. goes &nbsp;&nbsp; C. had been going &nbsp;&nbsp; D. No error &nbsp;&nbsp; Answer: ___</div>
+
+    <p style="font-weight:800;margin:22px 0 12px;font-size:1rem;color:#333;">Section D: Creative Writing — Write 6 sentences about your favourite festival using all three tenses (2 each).</p>
+    ${[1,2,3,4,5,6].map(n=>`<div class="ws-q"><span class="wq-num">${n}.</span><span class="wq-line" style="width:88%;display:inline-block;margin-top:4px;"></span></div>`).join('')}`
+};
+
+function downloadWorksheet(level) {
+  previewWorksheet(level);
+}
+
+function buildWsPage(level, content) {
+  const levelNames = { 1:'Starter', 2:'Explorer', 3:'Champion' };
+  const levelClass = { 1:'level-1', 2:'level-2', 3:'level-3' };
+  const levelEmoji = { 1:'📗', 2:'📘', 3:'📙' };
+  return `
+    <div class="ws-page">
+      <div class="ws-header">
+        <div>
+          <div class="ws-brand" style="display:flex;align-items:center;gap:8px;">
+            <svg width="22" height="22" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="96" rx="26" fill="#7B2FBE"/><rect x="28" y="18" width="15" height="55" rx="5" fill="white"/><rect x="28" y="58" width="46" height="15" rx="5" fill="white"/><circle cx="78" cy="22" r="7" fill="#C084FC"/></svg>
+            Lingofy
+          </div>
+          <div class="ws-topic">Tense Progression — Worksheet</div>
+          <div class="level-badge ${levelClass[level]}">${levelEmoji[level]} Level ${level} — ${levelNames[level]}</div>
+        </div>
+        <div class="ws-meta">
+          Grade 4 &nbsp;|&nbsp; Level ${level}<br>
+          Name: <span class="meta-line"></span><br>
+          Date: <span class="meta-line"></span>
+        </div>
+      </div>
+      ${content}
+    </div>`;
+}
+
+// ============ LISTEN PHASE ============
+const LISTEN_SENTENCES = [
+  { text: "Priya goes to school every day.",       tense: "Present", blank: "goes",       options: ["went","goes","will go"] },
+  { text: "We played cricket in the park yesterday.", tense: "Past",    blank: "played",    options: ["play","playing","played"] },
+  { text: "Arjun will visit Delhi next month.",    tense: "Future",  blank: "will visit", options: ["visits","visited","will visit"] },
+  { text: "Kavya drinks mango juice every morning.", tense: "Present", blank: "drinks",    options: ["drank","drinks","will drink"] },
+  { text: "They won the match last Sunday.",       tense: "Past",    blank: "won",        options: ["win","wins","won"] },
+];
+
+const SPEED_SENTENCES = [
+  { text: "She eats rice every afternoon.",        tense: "Present" },
+  { text: "Ravi kicked the ball yesterday.",       tense: "Past"    },
+  { text: "We will go to Goa next week.",          tense: "Future"  },
+  { text: "The teacher checks homework daily.",    tense: "Present" },
+  { text: "They watched a movie last night.",      tense: "Past"    },
+  { text: "I will finish my homework tonight.",    tense: "Future"  },
+  { text: "Priya always brushes her teeth.",       tense: "Present" },
+];
+
+let listenActivity = 'menu'; // menu | identify | fill | repeat | speed
+let listenIdx = 0;
+let listenScore = 0;
+let mediaRecorder = null;
+let recordedChunks = [];
+let speedActive = false;
+let speedIdx = 0;
+let speedScore = 0;
+let speedTimer = null;
+
+function speak(text, onEnd) {
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'en-IN';
+  utt.rate = 0.88;
+  utt.pitch = 1.05;
+  if(onEnd) utt.onend = onEnd;
+  window.speechSynthesis.speak(utt);
+}
+
+function renderListen(container) {
+  listenActivity = 'menu';
+  listenIdx = 0; listenScore = 0;
+  speedIdx = 0; speedScore = 0;
+  container.innerHTML = `
+    <div class="section-hdr" style="margin:-32px -32px 28px;border-radius:0;font-size:1.3rem;padding:20px 28px;background:linear-gradient(135deg,#667eea,#764ba2);">🎧 Listening Practice</div>
+    <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.1rem;color:#555;margin-bottom:24px;">Choose an activity to practise your listening skills!</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      ${[
+        {id:'identify', icon:'👂', title:'Listen & Identify', desc:'Hear a sentence — which tense is it?', color:'#e8f4fd', border:'#3498DB', tc:'#1a4a7a'},
+        {id:'fill',     icon:'✍️', title:'Listen & Fill',     desc:'Hear it, then fill in the missing word.', color:'#e8f8f0', border:'#27AE60', tc:'#1a5c3a'},
+        {id:'repeat',   icon:'🎤', title:'Listen & Repeat',   desc:'Hear the sentence, then say it yourself!', color:'#f3e8ff', border:'#7B2FBE', tc:'#4a1a6e'},
+        {id:'speed',    icon:'⚡', title:'Speed Round',       desc:'5 sentences, tap the tense fast!', color:'#FFF3CD', border:'#E67E22', tc:'#7B3800'},
+      ].map(a=>`
+        <div onclick="startListenActivity('${a.id}')" style="background:${a.color};border:2.5px solid ${a.border};border-radius:18px;padding:22px 18px;cursor:pointer;transition:transform 0.18s,box-shadow 0.18s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.13)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="font-size:2.4rem;margin-bottom:10px;">${a.icon}</div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;color:${a.tc};margin-bottom:5px;">${a.title}</div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:600;font-size:0.88rem;color:${a.tc};opacity:0.8;">${a.desc}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function startListenActivity(id) {
+  listenActivity = id;
+  listenIdx = 0; listenScore = 0;
+  speedIdx = 0; speedScore = 0;
+  const container = document.getElementById('phaseContent');
+  if(id==='identify') renderListenIdentify(container);
+  else if(id==='fill') renderListenFill(container);
+  else if(id==='repeat') renderListenRepeat(container);
+  else if(id==='speed') renderSpeedRound(container);
+}
+
+/* ---- ACTIVITY 1: Listen & Identify ---- */
+function renderListenIdentify(container) {
+  if(listenIdx >= LISTEN_SENTENCES.length) { renderListenDone(container,'identify'); return; }
+  const s = LISTEN_SENTENCES[listenIdx];
+  const dots = LISTEN_SENTENCES.map((_,i)=>`<div class="dot ${i===listenIdx?'active':i<listenIdx?'done':''}"></div>`).join('');
+  container.innerHTML = `
+    <div class="section-hdr" style="margin:-32px -32px 28px;border-radius:0;font-size:1.25rem;padding:18px 28px;background:linear-gradient(135deg,#2980B9,#3498DB);">👂 Listen & Identify — Q ${listenIdx+1}/${LISTEN_SENTENCES.length}</div>
+    <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.1rem;color:#555;margin-bottom:20px;">Listen to the sentence. Which tense is used?</p>
+    <div style="text-align:center;margin-bottom:28px;">
+      <button id="playBtn" onclick="playAndAnimate()" style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:50%;width:90px;height:90px;font-size:2.2rem;cursor:pointer;box-shadow:0 6px 24px rgba(102,126,234,0.4);transition:transform 0.15s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''">🔊</button>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;color:#888;margin-top:12px;" id="playHint">Tap to listen 👆</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;" id="identifyOpts">
+      ${['Present','Past','Future'].map(t=>`
+        <button class="opt-btn" onclick="checkIdentify('${t}')" style="font-size:1.15rem;padding:16px 24px;">
+          ${{Present:'🟢',Past:'🔵',Future:'🟣'}[t]} ${t} Tense
+        </button>`).join('')}
+    </div>
+    <div class="feedback-box" id="listenFeedback"></div>
+    <div id="listenNextBtn" style="display:none;margin-top:20px;text-align:right;">
+      <button class="cta-btn sm" onclick="listenIdx++;renderListenIdentify(document.getElementById('phaseContent'))">Next →</button>
+    </div>
+    <div class="dot-progress" style="margin-top:20px;">${dots}</div>
+    <div style="margin-top:16px;"><button class="back-btn" onclick="renderListen(document.getElementById('phaseContent'))">← Activities</button></div>`;
+  setTimeout(()=>speak(s.text), 400);
+}
+
+function playAndAnimate() {
+  const btn = document.getElementById('playBtn');
+  const hint = document.getElementById('playHint');
+  btn.style.transform = 'scale(0.92)';
+  setTimeout(()=>btn.style.transform='',150);
+  if(hint) hint.textContent = '🔊 Playing...';
+  speak(LISTEN_SENTENCES[listenIdx].text, ()=>{ if(hint) hint.textContent = 'Tap to listen again 👆'; });
+}
+
+function checkIdentify(chosen) {
+  const s = LISTEN_SENTENCES[listenIdx];
+  const btns = document.querySelectorAll('#identifyOpts .opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  const fb = document.getElementById('listenFeedback');
+  const correct = chosen === s.tense;
+  btns.forEach(b=>{ if(b.textContent.includes(s.tense)) b.classList.add('correct'); });
+  if(correct) { btns.forEach(b=>{ if(b.textContent.includes(chosen)) b.classList.add('correct'); }); addXP(10); listenScore++; fb.className='feedback-box correct show'; fb.textContent=`✅ Correct! "${s.text}" is ${s.tense} tense.`; }
+  else { btns.forEach(b=>{ if(b.textContent.includes(chosen)) b.classList.add('wrong'); }); fb.className='feedback-box wrong show'; fb.textContent=`❌ That's ${s.tense} tense. Listen again!`; }
+  document.getElementById('listenNextBtn').style.display='block';
+}
+
+/* ---- ACTIVITY 2: Listen & Fill ---- */
+function renderListenFill(container) {
+  if(listenIdx >= LISTEN_SENTENCES.length) { renderListenDone(container,'fill'); return; }
+  const s = LISTEN_SENTENCES[listenIdx];
+  const masked = s.text.replace(s.blank, '______');
+  const dots = LISTEN_SENTENCES.map((_,i)=>`<div class="dot ${i===listenIdx?'active':i<listenIdx?'done':''}"></div>`).join('');
+  container.innerHTML = `
+    <div class="section-hdr" style="margin:-32px -32px 28px;border-radius:0;font-size:1.25rem;padding:18px 28px;background:linear-gradient(135deg,#27AE60,#2ECC71);">✍️ Listen & Fill — Q ${listenIdx+1}/${LISTEN_SENTENCES.length}</div>
+    <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.1rem;color:#555;margin-bottom:20px;">Listen carefully and choose the missing word!</p>
+    <div style="text-align:center;margin-bottom:20px;">
+      <button onclick="playFill()" style="background:linear-gradient(135deg,#27AE60,#2ECC71);color:#fff;border:none;border-radius:50%;width:80px;height:80px;font-size:2rem;cursor:pointer;box-shadow:0 6px 20px rgba(39,174,96,0.35);">🔊</button>
+    </div>
+    <div style="background:#f0fdf6;border:2px solid #b7e9ca;border-radius:16px;padding:20px 24px;margin-bottom:22px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.3rem;color:#1a5c3a;line-height:1.7;">${masked}</div>
+    <div style="display:flex;flex-direction:column;gap:12px;" id="fillOpts">
+      ${s.options.map(o=>`<button class="opt-btn" onclick="checkFill('${o}')" style="font-size:1.1rem;padding:15px 22px;">${o}</button>`).join('')}
+    </div>
+    <div class="feedback-box" id="listenFeedback"></div>
+    <div id="listenNextBtn" style="display:none;margin-top:20px;text-align:right;">
+      <button class="cta-btn sm" onclick="listenIdx++;renderListenFill(document.getElementById('phaseContent'))">Next →</button>
+    </div>
+    <div class="dot-progress" style="margin-top:20px;">${dots}</div>
+    <div style="margin-top:16px;"><button class="back-btn" onclick="renderListen(document.getElementById('phaseContent'))">← Activities</button></div>`;
+  setTimeout(()=>speak(s.text), 400);
+}
+
+function playFill() { speak(LISTEN_SENTENCES[listenIdx].text); }
+
+function checkFill(chosen) {
+  const s = LISTEN_SENTENCES[listenIdx];
+  const btns = document.querySelectorAll('#fillOpts .opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  const fb = document.getElementById('listenFeedback');
+  const correct = chosen === s.blank;
+  btns.forEach(b=>{ if(b.textContent.trim()===s.blank) b.classList.add('correct'); });
+  if(correct) { addXP(10); listenScore++; fb.className='feedback-box correct show'; fb.textContent=`✅ "${s.blank}" is correct!`; }
+  else { btns.forEach(b=>{ if(b.textContent.trim()===chosen) b.classList.add('wrong'); }); fb.className='feedback-box wrong show'; fb.textContent=`❌ The answer is "${s.blank}". Listen again!`; }
+  document.getElementById('listenNextBtn').style.display='block';
+}
+
+/* ---- ACTIVITY 3: Listen & Repeat ---- */
+function renderListenRepeat(container) {
+  if(listenIdx >= LISTEN_SENTENCES.length) { renderListenDone(container,'repeat'); return; }
+  const s = LISTEN_SENTENCES[listenIdx];
+  const dots = LISTEN_SENTENCES.map((_,i)=>`<div class="dot ${i===listenIdx?'active':i<listenIdx?'done':''}"></div>`).join('');
+  container.innerHTML = `
+    <div class="section-hdr" style="margin:-32px -32px 28px;border-radius:0;font-size:1.25rem;padding:18px 28px;background:linear-gradient(135deg,#7B2FBE,#9B59B6);">🎤 Listen & Repeat — ${listenIdx+1}/${LISTEN_SENTENCES.length}</div>
+    <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.1rem;color:#555;margin-bottom:24px;">Listen first, then record yourself saying the same sentence!</p>
+    <div style="background:#f3e8ff;border-radius:18px;padding:22px;margin-bottom:24px;text-align:center;border:2px solid #d4a8f7;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.35rem;color:#4a1a6e;margin-bottom:18px;">"${s.text}"</div>
+      <button onclick="speak('${s.text.replace(/'/g,"\\'")}'); this.textContent='🔊 Playing...'; setTimeout(()=>this.textContent='🔊 Listen Again',2000);" style="background:var(--purple);color:#fff;border:none;border-radius:50px;padding:12px 28px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;">🔊 Listen</button>
+    </div>
+    <div style="text-align:center;margin-bottom:20px;">
+      <button id="recBtn" onclick="toggleRecording()" style="background:linear-gradient(135deg,#E74C3C,#FF6B6B);color:#fff;border:none;border-radius:50%;width:80px;height:80px;font-size:2rem;cursor:pointer;box-shadow:0 6px 20px rgba(231,76,60,0.35);transition:transform 0.15s;">🎤</button>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;color:#888;margin-top:12px;" id="recStatus">Tap mic to record 🎤</p>
+    </div>
+    <div id="playbackArea" style="display:none;text-align:center;margin-bottom:16px;">
+      <audio id="myRecording" controls style="width:100%;border-radius:50px;"></audio>
+      <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.95rem;color:#27AE60;margin-top:10px;">🎉 Great job! Listen to your recording!</p>
+    </div>
+    <div class="dot-progress" style="margin-top:20px;">${dots}</div>
+    <div style="display:flex;justify-content:space-between;margin-top:18px;flex-wrap:wrap;gap:10px;">
+      <button class="back-btn" onclick="renderListen(document.getElementById('phaseContent'))">← Activities</button>
+      <button class="cta-btn sm green-btn" onclick="listenIdx++;addXP(10);listenScore++;renderListenRepeat(document.getElementById('phaseContent'))">✅ Done, Next →</button>
+    </div>`;
+  setTimeout(()=>speak(s.text), 500);
+}
+
+function toggleRecording() {
+  const btn = document.getElementById('recBtn');
+  const status = document.getElementById('recStatus');
+  if(!mediaRecorder || mediaRecorder.state==='inactive') {
+    navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+      recordedChunks=[];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e=>{ if(e.data.size>0) recordedChunks.push(e.data); };
+      mediaRecorder.onstop = ()=>{
+        const blob = new Blob(recordedChunks,{type:'audio/webm'});
+        const url = URL.createObjectURL(blob);
+        const audio = document.getElementById('myRecording');
+        if(audio){ audio.src=url; document.getElementById('playbackArea').style.display='block'; }
+        stream.getTracks().forEach(t=>t.stop());
+      };
+      mediaRecorder.start();
+      btn.textContent='⏹️'; btn.style.background='linear-gradient(135deg,#E67E22,#F39C12)';
+      status.textContent='Recording... tap to stop ⏹️';
+    }).catch(()=>{ status.textContent='❌ Microphone not available.'; });
+  } else {
+    mediaRecorder.stop();
+    btn.textContent='🎤'; btn.style.background='linear-gradient(135deg,#E74C3C,#FF6B6B)';
+    status.textContent='Done! Play it back below 👇';
+  }
+}
+
+/* ---- ACTIVITY 4: Speed Round ---- */
+function renderSpeedRound(container) {
+  speedIdx=0; speedScore=0;
+  container.innerHTML = `
+    <div class="section-hdr" style="margin:-32px -32px 28px;border-radius:0;font-size:1.25rem;padding:18px 28px;background:linear-gradient(135deg,#E67E22,#F39C12);">⚡ Speed Round — Tense Blitz!</div>
+    <p style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.1rem;color:#555;margin-bottom:24px;">Listen to each sentence and tap the correct tense — as fast as you can! 🏃</p>
+    <div style="text-align:center;margin-bottom:28px;">
+      <div style="font-size:4rem;margin-bottom:12px;">⚡</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--purple);margin-bottom:6px;">${SPEED_SENTENCES.length} Sentences</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;color:#888;">Each one plays automatically. No going back!</div>
+    </div>
+    <div style="text-align:center;">
+      <button class="cta-btn orange-btn" style="font-size:1.1rem;padding:16px 36px;" onclick="startSpeedRound()">⚡ Start!</button>
+    </div>
+    <div style="margin-top:20px;"><button class="back-btn" onclick="renderListen(document.getElementById('phaseContent'))">← Activities</button></div>`;
+}
+
+function startSpeedRound() {
+  speedIdx=0; speedScore=0;
+  showSpeedQ();
+}
+
+function showSpeedQ() {
+  const container = document.getElementById('phaseContent');
+  if(speedIdx >= SPEED_SENTENCES.length) { showSpeedScore(); return; }
+  const s = SPEED_SENTENCES[speedIdx];
+  const dots = SPEED_SENTENCES.map((_,i)=>`<div class="dot ${i===speedIdx?'active':i<speedIdx?'done':''}"></div>`).join('');
+  container.innerHTML = `
+    <div class="section-hdr" style="margin:-32px -32px 28px;border-radius:0;font-size:1.25rem;padding:18px 28px;background:linear-gradient(135deg,#E67E22,#F39C12);">⚡ Speed Round — ${speedIdx+1} / ${SPEED_SENTENCES.length}</div>
+    <div style="text-align:center;margin:16px 0 24px;">
+      <div id="speedTimerBar" style="height:8px;background:#eee;border-radius:50px;overflow:hidden;margin-bottom:20px;">
+        <div id="speedTimerFill" style="height:100%;width:100%;background:linear-gradient(90deg,#27AE60,#F39C12,#E74C3C);border-radius:50px;transition:width 5s linear;"></div>
+      </div>
+      <div style="font-size:3rem;margin-bottom:12px;">🔊</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.3rem;color:#555;font-style:italic;" id="speedText">Listening...</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;" id="speedOpts">
+      ${['Present','Past','Future'].map(t=>`
+        <button onclick="checkSpeed('${t}',this)" style="background:${{Present:'#e8f8f0',Past:'#e8f4fd',Future:'#f3e8ff'}[t]};border:2.5px solid ${{Present:'#27AE60',Past:'#2980B9',Future:'#7B2FBE'}[t]};border-radius:16px;padding:18px 10px;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;color:${{Present:'#1a5c3a',Past:'#1a4a7a',Future:'#4a1a6e'}[t]};cursor:pointer;transition:transform 0.1s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          ${{Present:'🟢',Past:'🔵',Future:'🟣'}[t]}<br>${t}
+        </button>`).join('')}
+    </div>
+    <div class="dot-progress" style="margin-top:24px;">${dots}</div>`;
+  setTimeout(()=>{
+    speak(s.text, ()=>{ const el=document.getElementById('speedText'); if(el) el.textContent='"'+s.text+'"'; });
+    setTimeout(()=>{ const fill=document.getElementById('speedTimerFill'); if(fill) fill.style.width='0%'; },100);
+    speedTimer = setTimeout(()=>{ checkSpeed(null,null); }, 5500);
+  },300);
+}
+
+function checkSpeed(chosen, btn) {
+  clearTimeout(speedTimer);
+  const s = SPEED_SENTENCES[speedIdx];
+  const btns = document.querySelectorAll('#speedOpts button');
+  btns.forEach(b=>b.disabled=true);
+  btns.forEach(b=>{ if(b.textContent.includes(s.tense)) b.style.background='#e8f8f0'; });
+  if(chosen === s.tense) { speedScore++; addXP(10); if(btn) { btn.style.background='#e8f8f0'; btn.style.border='2.5px solid #27AE60'; } }
+  else if(btn) { btn.style.background='#ffeaea'; btn.style.border='2.5px solid #E74C3C'; }
+  setTimeout(()=>{ speedIdx++; showSpeedQ(); }, 900);
+}
+
+function showSpeedScore() {
+  const container = document.getElementById('phaseContent');
+  const total = SPEED_SENTENCES.length;
+  const pct = Math.round((speedScore/total)*100);
+  const stars = pct>=80?3:pct>=50?2:1;
+  addXP(20);
+  document.getElementById('ring-listen').style.display='block';
+  container.innerHTML = `
+    <div style="text-align:center;padding:20px 0 10px;">
+      <div style="font-size:3.5rem;margin-bottom:10px;">⚡</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--purple);margin-bottom:6px;">Speed Round Done!</div>
+      <div style="font-size:2rem;margin:8px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.2rem;color:#444;margin-bottom:16px;">${speedScore} / ${total} correct — ${pct}%</div>
+      <div class="score-xp">⚡ +${20+speedScore*10} XP Earned!</div>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+        <button class="cta-btn sm" onclick="renderSpeedRound(document.getElementById('phaseContent'))">🔄 Try Again</button>
+        <button class="cta-btn sm" onclick="renderListen(document.getElementById('phaseContent'))">← All Activities</button>
+        <button class="cta-btn sm green-btn" onclick="goToPhase('dailyuse')">🌍 Daily Use →</button>
+      </div>
+    </div>`;
+}
+
+function renderListenDone(container, activity) {
+  const total = LISTEN_SENTENCES.length;
+  const pct = Math.round((listenScore/total)*100);
+  const stars = pct>=80?3:pct>=50?2:1;
+  addXP(25);
+  document.getElementById('ring-listen').style.display='block';
+  container.innerHTML = `
+    <div style="text-align:center;padding:20px 0 10px;">
+      <div style="font-size:3.5rem;margin-bottom:10px;">🎧</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--purple);margin-bottom:6px;">Listening Done!</div>
+      <div style="font-size:2rem;margin:8px 0;">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.2rem;color:#444;margin-bottom:16px;">${listenScore} / ${total} correct</div>
+      <div class="score-xp">⚡ +25 XP Earned!</div>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+        <button class="cta-btn sm" onclick="startListenActivity('${activity}')">🔄 Try Again</button>
+        <button class="cta-btn sm" onclick="renderListen(document.getElementById('phaseContent'))">← All Activities</button>
+        <button class="cta-btn sm green-btn" onclick="goToPhase('dailyuse')">🌍 Daily Use →</button>
+      </div>
+    </div>`;
+}
+
+// ============ INIT ============
+updateXP();
+updateRainbow();
+</script>
+</body>
+</html>
